@@ -1,0 +1,197 @@
+[gd_scene format=3 uid="uid://dioso61utyh3d"]
+
+[ext_resource type="Texture2D" uid="uid://bnw7swqf8ocsm" path="res://Assets/Sprites [Enemies]/Brickhead/Brickhead_1/Attack/Attack_1.png" id="1_okatw"]
+[ext_resource type="Texture2D" uid="uid://dyeyf24cd880k" path="res://Assets/Sprites [Enemies]/Brickhead/Brickhead_1/Brickhead_1_1.png" id="1_tusv5"]
+[ext_resource type="Texture2D" uid="uid://di4pni7jwqqgg" path="res://Assets/Sprites [Enemies]/Brickhead/Brickhead_1/Idle_1/Idle_1_F.png" id="1_yvmvj"]
+[ext_resource type="Texture2D" uid="uid://c4isuyeklrhdu" path="res://Assets/Sprites [Enemies]/Brickhead/Brickhead_1/Attack/Attack_2.png" id="2_qb8ca"]
+[ext_resource type="Texture2D" uid="uid://qaem758c3po4" path="res://Assets/Sprites [Enemies]/Brickhead/Brickhead_1/Idle_1/Idle_1_L.png" id="2_vpymk"]
+[ext_resource type="Texture2D" uid="uid://c225dfyqy408k" path="res://Assets/Sprites [Enemies]/Brickhead/Brickhead_1/Idle_1/Idle_1_R.png" id="3_8o1nk"]
+[ext_resource type="Texture2D" uid="uid://bfo2qcx6r6c0w" path="res://Assets/Sprites [Enemies]/Brickhead/Brickhead_1/Attack/Attack_3.png" id="3_uqipw"]
+[ext_resource type="Texture2D" uid="uid://b0mbsxs41yssm" path="res://Assets/Sprites [Enemies]/Brickhead/Brickhead_1/Idle_2/Idle_2_F.png" id="4_r6n7o"]
+[ext_resource type="Texture2D" uid="uid://dd6qph243u0rq" path="res://Assets/Sprites [Enemies]/Brickhead/Brickhead_1/Attack/Attack_4.png" id="4_tbjo2"]
+[ext_resource type="Texture2D" uid="uid://uxibquabhh4q" path="res://Assets/Sprites [Enemies]/Brickhead/Brickhead_1/Attack/Attack_5.png" id="5_73qxq"]
+[ext_resource type="Texture2D" uid="uid://u1o0vrol5x1g" path="res://Assets/Sprites [Enemies]/Brickhead/Brickhead_1/Idle_2/Idle_2_L.png" id="5_o7c7u"]
+[ext_resource type="Texture2D" uid="uid://ccahtclw46k82" path="res://Assets/Sprites [Enemies]/Brickhead/Brickhead_1/Attack/Attack_6.png" id="6_jfkmq"]
+[ext_resource type="Texture2D" uid="uid://db6cyc322m34y" path="res://Assets/Sprites [Enemies]/Brickhead/Brickhead_1/Idle_2/Idle_2_R.png" id="6_vyfn4"]
+[ext_resource type="Texture2D" uid="uid://bcv2xrssgahn2" path="res://Assets/Sprites [Enemies]/Brickhead/Brickhead_1/Attack/Attack_7.png" id="7_u5vpl"]
+[ext_resource type="Texture2D" uid="uid://bvb2pc3trkevr" path="res://Assets/Sprites [Enemies]/Brickhead/Brickhead_1/Attack/Attack_8.png" id="8_yvmvj"]
+[ext_resource type="Texture2D" uid="uid://dhq4415e4dfl4" path="res://Assets/Sprites [Enemies]/Brickhead/Brickhead_1/Idle_1/Idle_1_D.png" id="16_4gdty"]
+[ext_resource type="Texture2D" uid="uid://b17wjo3v0sq3y" path="res://Assets/Sprites [Enemies]/Brickhead/Brickhead_1/Idle_1/Idle_1_DL.png" id="17_ctoii"]
+[ext_resource type="Texture2D" uid="uid://7014piqkrqc7" path="res://Assets/Sprites [Enemies]/Brickhead/Brickhead_1/Idle_1/Idle_1_DR.png" id="18_tqye6"]
+[ext_resource type="Texture2D" uid="uid://c50ife134c2y8" path="res://Assets/Sprites [Enemies]/Brickhead/Brickhead_1/Idle_1/Idle_1_U.png" id="19_mr2sl"]
+[ext_resource type="Texture2D" uid="uid://dy3kvknyd5prl" path="res://Assets/Sprites [Enemies]/Brickhead/Brickhead_1/Idle_1/Idle_1_UL.png" id="20_t078h"]
+[ext_resource type="Texture2D" uid="uid://cr14c8x10j46a" path="res://Assets/Sprites [Enemies]/Brickhead/Brickhead_1/Idle_1/Idle_1_UR.png" id="21_6kpnp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tusv5"]
+atlas = ExtResource("1_tusv5")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_okatw"]
+atlas = ExtResource("1_tusv5")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_he5sb"]
+atlas = ExtResource("1_tusv5")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2mqn1"]
+atlas = ExtResource("1_tusv5")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oaov6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_yvmvj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_vpymk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_8o1nk")
+}],
+"loop": 0,
+"name": &"Dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_r6n7o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_o7c7u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_vyfn4")
+}],
+"loop": 0,
+"name": &"Hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_okatw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_qb8ca")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_uqipw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_tbjo2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_73qxq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_jfkmq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_u5vpl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_yvmvj")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tusv5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_okatw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_he5sb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2mqn1")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_4gdty")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_ctoii")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_tqye6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_yvmvj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_vpymk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_8o1nk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_mr2sl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_t078h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_6kpnp")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 3.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u060g"]
+size = Vector2(32, 31)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oaov6"]
+size = Vector2(60, 39.90625)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0tglm"]
+size = Vector2(60, 39.5)
+
+[node name="Pig" type="Pig" unique_id=687968572 groups=["enemy"]]
+velocity = Vector2(-70, 0)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1315754497]
+position = Vector2(-3.0517578e-05, -0.5)
+scale = Vector2(1, 0.9791667)
+sprite_frames = SubResource("SpriteFrames_oaov6")
+animation = &"walk"
+autoplay = "idle"
+frame_progress = 0.31091774
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=512581399]
+z_index = 1
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_u060g")
+
+[node name="HitboxArea" type="Area2D" parent="." unique_id=442759172]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxArea" unique_id=996660555]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_oaov6")
+disabled = true
+debug_color = Color(0.7227259, 0.47854888, 7.70092e-07, 0.41960785)
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1467302150]
+collision_layer = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=174976897]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_0tglm")
+debug_color = Color(0.7672683, 0.31707633, 0.7967372, 0.41960785)
+
+[node name="right" type="RayCast2D" parent="." unique_id=1020709683]
+position = Vector2(0, 8)
+target_position = Vector2(100, 0)
+
+[node name="left" type="RayCast2D" parent="." unique_id=752705079]
+position = Vector2(-1, 8)
+target_position = Vector2(-100, 0)

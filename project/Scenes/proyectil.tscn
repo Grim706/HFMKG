@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://bxi4yd1jsvnps"]
+
+[ext_resource type="Texture2D" uid="uid://b8bfeoykpsqx3" path="res://Assets/PixelProjectiles/01_Bullets/energy_tracer_32_right_32x32_8f.png" id="1_mnr2y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0tglm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qpc1d"]
+atlas = ExtResource("1_mnr2y")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_livq5"]
+atlas = ExtResource("1_mnr2y")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hrdp5"]
+atlas = ExtResource("1_mnr2y")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jkjcf"]
+atlas = ExtResource("1_mnr2y")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ogqhk"]
+atlas = ExtResource("1_mnr2y")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xudiy"]
+atlas = ExtResource("1_mnr2y")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lcwfi"]
+atlas = ExtResource("1_mnr2y")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mhv40"]
+atlas = ExtResource("1_mnr2y")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0tglm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qpc1d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_livq5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hrdp5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jkjcf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ogqhk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xudiy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lcwfi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mhv40")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Proyectil" type="Proyectil" unique_id=1128940136]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1885201963]
+shape = SubResource("RectangleShape2D_0tglm")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1190818748]
+z_index = 2
+position = Vector2(-0.01562576, 0)
+scale = Vector2(0.6259766, 0.5625)
+sprite_frames = SubResource("SpriteFrames_0tglm")
+frame = 6
