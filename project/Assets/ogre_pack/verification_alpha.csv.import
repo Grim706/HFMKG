@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://nfs60bqtcbi6"
+
+[deps]
+
+files=["res://Assets/ogre_pack/verification_alpha.Width.translation", "res://Assets/ogre_pack/verification_alpha.Height.translation", "res://Assets/ogre_pack/verification_alpha.Transparent.translation", "res://Assets/ogre_pack/verification_alpha.Opaque.translation", "res://Assets/ogre_pack/verification_alpha.SemiAlpha.translation", "res://Assets/ogre_pack/verification_alpha.TransparentRgbNotZero.translation"]
+
+source_file="res://Assets/ogre_pack/verification_alpha.csv"
+dest_files=["res://Assets/ogre_pack/verification_alpha.Width.translation", "res://Assets/ogre_pack/verification_alpha.Height.translation", "res://Assets/ogre_pack/verification_alpha.Transparent.translation", "res://Assets/ogre_pack/verification_alpha.Opaque.translation", "res://Assets/ogre_pack/verification_alpha.SemiAlpha.translation", "res://Assets/ogre_pack/verification_alpha.TransparentRgbNotZero.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true
