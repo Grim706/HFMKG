@@ -7,6 +7,7 @@
 
 #include "Player.h"
 #include "Menu.h"
+#include "BossBase.h"
 
 using namespace godot;
 
@@ -17,6 +18,7 @@ void initialize_gdextension_types(ModuleInitializationLevel p_level)
 	}
 	GDREGISTER_CLASS(Player);
 	GDREGISTER_CLASS(Menu);
+	GDREGISTER_CLASS(BossBase);
 }
 
 void uninitialize_gdextension_types(ModuleInitializationLevel p_level) {
