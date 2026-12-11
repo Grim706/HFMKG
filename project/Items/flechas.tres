@@ -1,0 +1,10 @@
+[gd_resource type="ItemData" format=3 uid="uid://bk5qb65rxogoi"]
+
+[ext_resource type="Texture2D" uid="uid://c8p3quwa23ngd" path="res://Assets/Items_Sprites/Icon_flechas.png" id="1_61i2y"]
+
+[resource]
+item_id = "flechas"
+display_name = "Flechas"
+icon = ExtResource("1_61i2y")
+effect_value = 0.0
+duration = 0.0

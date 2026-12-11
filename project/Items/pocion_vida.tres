@@ -1,0 +1,10 @@
+[gd_resource type="ItemData" format=3 uid="uid://c4rw3jw74krtc"]
+
+[ext_resource type="Texture2D" uid="uid://mvvowne65qok" path="res://Assets/Items_Sprites/Icon_Vida.png" id="1_gy8vg"]
+
+[resource]
+item_id = "pocion_vida"
+display_name = "Poción de Curación"
+icon = ExtResource("1_gy8vg")
+max_stack = 10
+item_type = 2

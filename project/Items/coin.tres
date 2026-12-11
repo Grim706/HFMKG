@@ -1,0 +1,11 @@
+[gd_resource type="ItemData" format=3 uid="uid://qbuq30ur62b"]
+
+[ext_resource type="Texture2D" uid="uid://d00j2xacp6ucj" path="res://Assets/Items_Sprites/Icon_moneda.png" id="1_ldudh"]
+
+[resource]
+item_id = "coin"
+display_name = "Moneda"
+icon = ExtResource("1_ldudh")
+max_stack = 999
+effect_value = 0.0
+duration = 0.0

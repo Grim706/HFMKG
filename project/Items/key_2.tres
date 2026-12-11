@@ -1,0 +1,10 @@
+[gd_resource type="ItemData" format=3 uid="uid://qwsftq6fusjx"]
+
+[ext_resource type="Texture2D" uid="uid://c7aa1ib0ytq6l" path="res://Assets/Items_Sprites/Icon_key_2.png" id="1_fdj5l"]
+
+[resource]
+item_id = "key_special_2"
+display_name = "Llave 2"
+icon = ExtResource("1_fdj5l")
+max_stack = 1
+item_type = 1
