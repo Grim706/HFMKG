@@ -8,6 +8,10 @@
 #include "Player.h"
 #include "Menu.h"
 #include "BossBase.h"
+#include "item_data.h"
+#include "inventory.h"
+#include "inventory_list_ui.h"
+#include "map_controller.h"
 
 using namespace godot;
 
@@ -19,6 +23,10 @@ void initialize_gdextension_types(ModuleInitializationLevel p_level)
 	GDREGISTER_CLASS(Player);
 	GDREGISTER_CLASS(Menu);
 	GDREGISTER_CLASS(BossBase);
+	GDREGISTER_CLASS(ItemData);
+	GDREGISTER_CLASS(Inventory);
+	GDREGISTER_CLASS(InventoryListUI);
+	GDREGISTER_CLASS(MapController);
 }
 
 void uninitialize_gdextension_types(ModuleInitializationLevel p_level) {

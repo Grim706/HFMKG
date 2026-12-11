@@ -1,0 +1,10 @@
+[gd_resource type="ItemData" format=3 uid="uid://2nswv0ead0e0"]
+
+[ext_resource type="Texture2D" uid="uid://ddns6hxxh1n2c" path="res://Assets/Items_Sprites/Icon_Velocidad.png" id="1_blvta"]
+
+[resource]
+item_id = "pocion_velocidad"
+display_name = "Pocion de Velocidad"
+icon = ExtResource("1_blvta")
+max_stack = 10
+item_type = 4

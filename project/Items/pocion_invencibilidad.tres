@@ -1,0 +1,11 @@
+[gd_resource type="ItemData" format=3 uid="uid://jc4qgricam4d"]
+
+[ext_resource type="Texture2D" uid="uid://uo6pyov30r4x" path="res://Assets/Items_Sprites/Icon_Invencibilidad.png" id="1_r1y4x"]
+
+[resource]
+item_id = "pocion_invencibilidad"
+display_name = "Pocion de Invencibilidad"
+icon = ExtResource("1_r1y4x")
+max_stack = 10
+item_type = 3
+effect_value = 0.0
