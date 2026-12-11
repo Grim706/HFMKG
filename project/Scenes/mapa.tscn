@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://dadw8roegckx1"]
 
-[ext_resource type="Texture2D" uid="uid://c1evvsm41gdmn" path="res://Assets/RoguelikeDungeonTileset.png" id="1_p41nb"]
+[ext_resource type="Texture2D" uid="uid://c1evvsm41gdmn" path="res://Assets/miscellaneous/RoguelikeDungeonTileset.png" id="1_p41nb"]
 [ext_resource type="Texture2D" uid="uid://dpdmt5kwqrh16" path="res://Assets/tileset/wall5.png" id="2_u55js"]
 [ext_resource type="PackedScene" uid="uid://ck0pwi8kepej2" path="res://Scenes/player.tscn" id="2_vm3su"]
 
