@@ -15,6 +15,8 @@ enum STATE {MOVE, CLIMB}
 
 var coyote_time: = 0.0
 
+@onready var kunai = preload("res://Scenes/kunai.tscn")
+
 @onready var animation_player_upper: AnimationPlayer = $"AnimationPlayer upper"
 @onready var animation_player_lower: AnimationPlayer = $"AnimationPlayer lower"
 @onready var anchor: Node2D = $anchor
@@ -50,6 +52,11 @@ func _physics_process(delta: float) -> void:
 				
 			if Input.is_action_just_pressed("throw"):
 				animation_player_upper.play("throw")
+				
+				var k = kunai.instantiate()
+				k.global_position = anchor.global_position
+				k.vel = -anchor.scale.x
+				get_parent().add_child(k)
 				
 			if x_input == 0:
 				apply_friction(delta)

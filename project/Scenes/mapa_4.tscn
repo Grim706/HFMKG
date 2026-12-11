@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://bspkjjscyax6i" path="res://Scenes/ninja.gd" id="6_u8o8g"]
 [ext_resource type="Texture2D" uid="uid://d37hk14mkpkbv" path="res://Assets/ninja assets 2/ninja_upper.png" id="7_7orah"]
 [ext_resource type="Texture2D" uid="uid://c6i5r0bwg0ia5" path="res://Assets/ninja assets 2/ninja_lower.png" id="8_ui3f3"]
-[ext_resource type="Texture2D" uid="uid://cme5kmjwxtr2m" path="res://Assets/ninja assets 2/throw_asset2.png" id="9_7orah"]
+[ext_resource type="Texture2D" uid="uid://4xi20q6a1o2x" path="res://Assets/ninja assets 2/throw_asset3.png" id="9_7orah"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o8pti"]
 texture = ExtResource("2_4vni0")
