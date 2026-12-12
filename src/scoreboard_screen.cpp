@@ -85,7 +85,7 @@ void ScoreboardScreen::refresh_ui() {
         return;
     }
 
-    rich_text->append_text("[center][b][wave]TOP 10 SCORES\n\n");
+    rich_text->append_text("[center][b][wave]TOP 20 SCORES\n\n");
     for (int i = 0; i < ranking.size(); ++i) {
         Dictionary item = ranking[i];
         int rank = item["rank"];

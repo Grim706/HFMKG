@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://dulpxh7ucb1pq"]
+
+[ext_resource type="Texture2D" uid="uid://dpqeiweed4j4r" path="res://Assets/Individual Sprite/SpriteSheet/Bringer-of-Death-SpritSheet.png" id="1_j20fm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oi2tk"]
+size = Vector2(24, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oi2tk"]
+atlas = ExtResource("1_j20fm")
+region = Rect2(0, 558, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dashy"]
+atlas = ExtResource("1_j20fm")
+region = Rect2(140, 558, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uwyjv"]
+atlas = ExtResource("1_j20fm")
+region = Rect2(280, 558, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cqy4h"]
+atlas = ExtResource("1_j20fm")
+region = Rect2(420, 558, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8lpw3"]
+atlas = ExtResource("1_j20fm")
+region = Rect2(560, 558, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vcl8t"]
+atlas = ExtResource("1_j20fm")
+region = Rect2(700, 558, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bt0xm"]
+atlas = ExtResource("1_j20fm")
+region = Rect2(840, 558, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ghjs"]
+atlas = ExtResource("1_j20fm")
+region = Rect2(980, 558, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1cd0g"]
+atlas = ExtResource("1_j20fm")
+region = Rect2(0, 651, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0tirm"]
+atlas = ExtResource("1_j20fm")
+region = Rect2(140, 651, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wfhgm"]
+atlas = ExtResource("1_j20fm")
+region = Rect2(280, 651, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6i3o7"]
+atlas = ExtResource("1_j20fm")
+region = Rect2(420, 651, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2vh6o"]
+atlas = ExtResource("1_j20fm")
+region = Rect2(560, 651, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2nx1x"]
+atlas = ExtResource("1_j20fm")
+region = Rect2(700, 651, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yeu1n"]
+atlas = ExtResource("1_j20fm")
+region = Rect2(840, 651, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xr5t8"]
+atlas = ExtResource("1_j20fm")
+region = Rect2(980, 651, 140, 93)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dashy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oi2tk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dashy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uwyjv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cqy4h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8lpw3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vcl8t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bt0xm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ghjs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1cd0g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0tirm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wfhgm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6i3o7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2vh6o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2nx1x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yeu1n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xr5t8")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="Proyectil" type="Portal" unique_id=808321730]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=450138087]
+position = Vector2(-2, 9.5)
+shape = SubResource("RectangleShape2D_oi2tk")
+disabled = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1316614251]
+z_index = 2
+position = Vector2(-0.01562576, 0)
+scale = Vector2(0.6259766, 0.5625)
+sprite_frames = SubResource("SpriteFrames_dashy")
+autoplay = "default"
+frame = 15
+frame_progress = 1.0

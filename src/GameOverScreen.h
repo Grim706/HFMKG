@@ -17,6 +17,7 @@ private:
     Button *confirm_button = nullptr;
     String player_name;
     int score = 0;
+    bool score_eligible = false;
 
 protected:
     static void _bind_methods();

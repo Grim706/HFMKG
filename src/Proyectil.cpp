@@ -22,6 +22,10 @@ void Proyectil::_bind_methods() {
     ClassDB::bind_method(D_METHOD("get_dano"), &Proyectil::get_dano);
     ADD_PROPERTY(PropertyInfo(Variant::INT, "dano"), "set_dano", "get_dano");
 
+    ClassDB::bind_method(D_METHOD("set_es_del_jugador", "p_es_del_jugador"), &Proyectil::set_es_del_jugador);
+    ClassDB::bind_method(D_METHOD("get_es_del_jugador"), &Proyectil::get_es_del_jugador);
+    ADD_PROPERTY(PropertyInfo(Variant::BOOL, "es_del_jugador"), "set_es_del_jugador", "get_es_del_jugador");
+
     ClassDB::bind_method(D_METHOD("_on_body_entered", "body"), &Proyectil::_on_body_entered);
 }
 
@@ -118,37 +122,67 @@ int Proyectil::get_dano() const {
     return dano;
 }
 
+void Proyectil::set_es_del_jugador(bool p_es_del_jugador) {
+    es_del_jugador = p_es_del_jugador;
+}
+
+bool Proyectil::get_es_del_jugador() const {
+    return es_del_jugador;
+}
+
 void Proyectil::_on_body_entered(Node *body) {
-    if (body == nullptr) {
+    if (body == nullptr || impacto_procesado) {
         return;
     }
 
-    if (body->get_name() == StringName("Bandido") || body->is_in_group("Bandido")) {
-        return;
-    }
-
- if (body->is_in_group("Player")) {
-        if (body->has_method("damage_player")) {
+    if (body->is_in_group("Player")) {
+        if (!es_del_jugador && body->has_method("damage_player")) {
             body->call("damage_player", dano, this);
+            body->call("HitPlayer", this);
         }
+        impacto_procesado = true;
         queue_free();
         return;
     }
 
-     queue_free();
+    if (body->is_in_group("enemy")) {
+        if (es_del_jugador && body->has_method("damage_enemy")) {
+            body->call("damage_enemy", dano, this);
+            impacto_procesado = true;
+            queue_free();
+        }
+        return;
+    }
+
+    impacto_procesado = true;
+    queue_free();
 }
 
 // En Proyectil::_on_area_entered(Area2D *area):
 void Proyectil::_on_area_entered(Area2D *area) {
-    if (area == nullptr) {
+    if (area == nullptr || impacto_procesado) {
         return;
     }
 
     Node *parent = area->get_parent();
-    if (parent != nullptr && parent->is_in_group("Player")) {
+    if (parent == nullptr) {
+        return;
+    }
+
+    if (parent->is_in_group("Player")) {
+        if (es_del_jugador) {
+            return;
+        }
         if (parent->has_method("damage_player")) {
             parent->call("damage_player", dano, this);
         }
+        impacto_procesado = true;
         queue_free();
+    } else if (es_del_jugador && parent->is_in_group("enemy")) {
+        if (parent->has_method("damage_enemy")) {
+            parent->call("damage_enemy", dano, this);
+            impacto_procesado = true;
+            queue_free();
+        }
     }
 }

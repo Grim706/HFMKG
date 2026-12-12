@@ -15,7 +15,17 @@
 #include "register_types.h"
 #include "TopScores.h"
 #include "scoreboard_screen.h"
-
+#include "GameManager.h"
+#include "Puerta.h"
+#include "Lava.h"
+#include "SetDePrueba.h"
+#include "BossBase.h"
+#include "Portal.h"
+#include "Undead.h"
+#include "SceneTransition.h"
+#include "MenuPausa.h"
+#include "Cofre.h"
+#include "Coin.h"
 
 
 using namespace godot;
@@ -35,6 +45,19 @@ void initialize_gdextension_types(ModuleInitializationLevel p_level)
 	GDREGISTER_CLASS(GameState);
 	GDREGISTER_CLASS(ScoreboardScreen);
 	GDREGISTER_CLASS(TopScores);
+	GDREGISTER_CLASS(GameManager);
+	GDREGISTER_CLASS(Puerta);
+	GDREGISTER_CLASS(Lava);
+	GDREGISTER_CLASS(SetDePrueba);
+	GDREGISTER_CLASS(BossBase);
+	GDREGISTER_CLASS(Portal);
+	GDREGISTER_CLASS(Undead);
+	GDREGISTER_CLASS(SceneTransition);
+	GDREGISTER_CLASS(MenuPausa);
+	GDREGISTER_CLASS(Cofre);
+	GDREGISTER_CLASS(Coin);
+
+
 	if (game_state_instance == nullptr) {
 		game_state_instance = memnew(GameState);
 	}

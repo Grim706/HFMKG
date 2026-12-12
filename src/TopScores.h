@@ -32,7 +32,7 @@ private:
         }
     };
 
-    static constexpr Designar::nat_t MAX_PLAYERS = 10;
+    static constexpr Designar::nat_t MAX_PLAYERS = 20;
     Designar::FixedHeap<ScoreEntry, std::less<ScoreEntry>, MAX_PLAYERS> heap;
 
     std::vector<ScoreEntry> get_sorted_entries();
@@ -44,6 +44,7 @@ public:
     TopScores() = default;
 
     void submit_score(const String& player, int score);
+    bool can_submit_score(int score) const;
     Array get_ranking();
     void clear();
 };

@@ -15,10 +15,12 @@ class Proyectil : public Area2D {
 private:
     Vector2 direccion = Vector2(1.0, 0.0);
     double velocidad = 320.0;
-    int dano = 10;
+    int dano = 100;
     double tiempo_vida = 3.0;
     double tiempo_transcurrido = 0.0;
     bool orientacion_aplicada = false;
+    bool es_del_jugador = false;
+    bool impacto_procesado = false;
 
     AnimatedSprite2D *anim = nullptr;
 
@@ -41,6 +43,8 @@ public:
 
     void set_dano(int p_dano);
     int get_dano() const;
+    void set_es_del_jugador(bool p_es_del_jugador);
+    bool get_es_del_jugador() const;
 
     void _on_body_entered(Node *body);
 };

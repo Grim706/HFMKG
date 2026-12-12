@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://sg5pmi4ubo4x"]
+
+[ext_resource type="Texture2D" uid="uid://oggo3pist4se" path="res://Assets/moneda y consumibles/coins-chests-etc-2-0-noborders.png" id="1_452e1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0tglm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v4aiu"]
+atlas = ExtResource("1_452e1")
+region = Rect2(400, 192, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jgxw8"]
+atlas = ExtResource("1_452e1")
+region = Rect2(416, 192, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rycqq"]
+atlas = ExtResource("1_452e1")
+region = Rect2(432, 192, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6wkup"]
+atlas = ExtResource("1_452e1")
+region = Rect2(448, 192, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t623b"]
+atlas = ExtResource("1_452e1")
+region = Rect2(464, 192, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4obt7"]
+atlas = ExtResource("1_452e1")
+region = Rect2(480, 192, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0tglm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v4aiu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jgxw8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rycqq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6wkup")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t623b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4obt7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 7.0
+}]
+
+[node name="Heart" type="Node2D" unique_id=432696071]
+
+[node name="Coin2D" type="Area2D" parent="." unique_id=698007834]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coin2D" unique_id=1153879485]
+shape = SubResource("CircleShape2D_0tglm")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Coin2D" unique_id=285782832]
+sprite_frames = SubResource("SpriteFrames_0tglm")
+autoplay = "default"
+frame_progress = 0.6560644

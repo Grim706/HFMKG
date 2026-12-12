@@ -36,12 +36,30 @@ void Menu::_ready() {
 void Menu::on_play_pressed() {
     UtilityFunctions::print("¡Botón Play presionado desde C++!");
 
+    
     // Como heredas de Control (y este de Node), get_tree() funciona de forma directa:
     SceneTree *tree = get_tree();
     if (tree) {
         // Cambia "res://escena_juego.tscn" por la ruta real de tu escena de juego
-        tree->change_scene_to_file("res://Scenes/mapa.tscn");
+        tree->change_scene_to_file("res://Scenes/Game.tscn");
     }
+    /*
+      Node *raiz = get_tree()->get_current_scene();
+        if (raiz != nullptr) {
+            UtilityFunctions::print("Escena raiz: ", raiz->get_name(), " (", raiz->get_class(), ")");
+
+            Node *gm = raiz->has_method("CambiarMapa") ? raiz : raiz->find_child("GameManager", true, false);
+            if (gm != nullptr) {
+                UtilityFunctions::print("Nodo hallado: ", gm->get_name(), " | Ruta: ", gm->get_path(), " | Clase: ", gm->get_class());
+                if (gm->has_method("CambiarMapa")) {
+                    gm->call_deferred("CambiarMapa");
+                } else {
+                    UtilityFunctions::print("El nodo hallado NO tiene el metodo CambiarMapa");
+                }
+            } else {
+                UtilityFunctions::print("No se encontro ningun nodo GameManager");
+            }
+}*/
 }
 void Menu::on_quit_pressed() {
     UtilityFunctions::print("¡Cerrando el juego desde C++!");
@@ -51,4 +69,6 @@ void Menu::on_quit_pressed() {
         // Cierra la aplicación de manera limpia
         tree->quit();
     }
+
+    
 }

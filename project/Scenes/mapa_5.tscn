@@ -1,0 +1,399 @@
+[gd_scene format=4 uid="uid://k4o1s5jkj1o6"]
+
+[ext_resource type="Texture2D" uid="uid://sjiju0st6e5x" path="res://Assets/Escenario/PC _ Computer - Master Healer Kale With Useless Party - Miscellaneous - Dungeon Backgrounds.png" id="1_4e708"]
+[ext_resource type="Texture2D" uid="uid://dkpg3ju81ljpv" path="res://Assets/Ninja Asset Pack/Ninja Asset Pack/Tiles/Tileset.png" id="2_s2gk2"]
+[ext_resource type="Texture2D" uid="uid://bynhasj4w2lg6" path="res://Assets/fourSeasonsPlatformer_ [tileset, version 2.0]/objects_/items_.png" id="3_6l4k5"]
+[ext_resource type="Texture2D" uid="uid://c1evvsm41gdmn" path="res://Assets/RoguelikeDungeonTileset.png" id="4_41l8g"]
+[ext_resource type="Texture2D" uid="uid://dxb15urbnevf0" path="res://Assets/miscellaneous/16-bit-spike-Sheet.png" id="5_41l8g"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6l4k5"]
+texture = ExtResource("2_s2gk2")
+9:1/0 = 0
+9:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:1/0 = 0
+10:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:2/0 = 0
+8:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:2/0 = 0
+9:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:2/0 = 0
+10:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:2/0 = 0
+11:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:2/0 = 0
+12:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+13:2/0 = 0
+13:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+14:2/0 = 0
+14:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:3/0 = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:3/0 = 0
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:3/0 = 0
+4:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:3/0 = 0
+6:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:3/0 = 0
+8:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:3/0 = 0
+9:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:3/0 = 0
+10:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:3/0 = 0
+11:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:3/0 = 0
+12:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+13:3/0 = 0
+13:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+14:3/0 = 0
+14:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:4/0 = 0
+2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:4/0 = 0
+3:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:4/0 = 0
+4:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:4/0 = 0
+6:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:4/0 = 0
+8:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:4/0 = 0
+9:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:4/0 = 0
+10:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:4/0 = 0
+12:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+13:4/0 = 0
+13:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+14:4/0 = 0
+14:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:5/0 = 0
+2:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:5/0 = 0
+4:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:5/0 = 0
+6:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:5/0 = 0
+8:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:5/0 = 0
+9:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:5/0 = 0
+10:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:5/0 = 0
+11:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+13:5/0 = 0
+13:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:6/0 = 0
+1:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:6/0 = 0
+2:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:6/0 = 0
+3:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:6/0 = 0
+4:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:6/0 = 0
+5:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:6/0 = 0
+6:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:6/0 = 0
+7:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:6/0 = 0
+8:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:6/0 = 0
+9:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:6/0 = 0
+10:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:6/0 = 0
+11:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:6/0 = 0
+12:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+13:6/0 = 0
+13:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+14:6/0 = 0
+14:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:7/0 = 0
+1:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:7/0 = 0
+2:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:7/0 = 0
+3:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:7/0 = 0
+4:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:7/0 = 0
+5:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:7/0 = 0
+6:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:7/0 = 0
+7:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:7/0 = 0
+8:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:7/0 = 0
+9:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:7/0 = 0
+10:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:7/0 = 0
+11:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:7/0 = 0
+12:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+13:7/0 = 0
+13:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+14:7/0 = 0
+14:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:8/0 = 0
+1:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:8/0 = 0
+2:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:8/0 = 0
+3:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:8/0 = 0
+4:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:8/0 = 0
+5:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:8/0 = 0
+6:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:8/0 = 0
+7:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:8/0 = 0
+8:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:8/0 = 0
+9:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:8/0 = 0
+10:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:8/0 = 0
+11:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:8/0 = 0
+12:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+13:8/0 = 0
+13:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+14:8/0 = 0
+14:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:9/0 = 0
+7:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:9/0 = 0
+8:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:9/0 = 0
+11:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:10/0 = 0
+1:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:10/0 = 0
+2:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:10/0 = 0
+3:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:10/0 = 0
+6:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:10/0 = 0
+7:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:10/0 = 0
+8:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:10/0 = 0
+9:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:10/0 = 0
+11:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+13:10/0 = 0
+13:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+14:10/0 = 0
+14:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:11/0 = 0
+1:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:11/0 = 0
+3:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:11/0 = 0
+5:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:11/0 = 0
+6:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:11/0 = 0
+7:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:11/0 = 0
+8:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:11/0 = 0
+9:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:11/0 = 0
+10:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:11/0 = 0
+11:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:11/0 = 0
+12:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+13:11/0 = 0
+13:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+14:11/0 = 0
+14:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+15:11/0 = 0
+15:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:12/0 = 0
+1:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:12/0 = 0
+2:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:12/0 = 0
+3:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:12/0 = 0
+6:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:12/0 = 0
+7:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:12/0 = 0
+8:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:12/0 = 0
+9:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:12/0 = 0
+11:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+13:12/0 = 0
+13:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+14:12/0 = 0
+14:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:13/0 = 0
+6:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:13/0 = 0
+7:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:13/0 = 0
+8:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:13/0 = 0
+9:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:13/0 = 0
+11:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+13:13/0 = 0
+13:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+14:13/0 = 0
+14:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:14/0 = 0
+6:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:14/0 = 0
+7:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:14/0 = 0
+8:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:14/0 = 0
+9:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+13:14/0 = 0
+13:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+14:14/0 = 0
+14:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:15/0 = 0
+5:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:15/0 = 0
+6:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:15/0 = 0
+7:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:15/0 = 0
+8:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:15/0 = 0
+9:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:15/0 = 0
+10:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:15/0 = 0
+12:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+13:15/0 = 0
+13:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+14:15/0 = 0
+14:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+15:15/0 = 0
+15:15/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wtqnk"]
+texture = ExtResource("3_6l4k5")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a15pt"]
+texture = ExtResource("4_41l8g")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_noryj"]
+texture = ExtResource("5_41l8g")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_ktxv1"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_6l4k5")
+sources/1 = SubResource("TileSetAtlasSource_wtqnk")
+sources/2 = SubResource("TileSetAtlasSource_a15pt")
+sources/3 = SubResource("TileSetAtlasSource_noryj")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_41l8g"]
+size = Vector2(294.55554, 6.8888893)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wtqnk"]
+size = Vector2(106.4375, 92.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u060g"]
+size = Vector2(20, 47.499992)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oaov6"]
+size = Vector2(20, 79.16665)
+
+[node name="mapa5" type="Node2D" unique_id=558608516]
+
+[node name="background" type="Sprite2D" parent="." unique_id=913539846]
+position = Vector2(2880, 0)
+scale = Vector2(9, 9)
+texture = ExtResource("1_4e708")
+region_enabled = true
+region_rect = Rect2(664, 424, 320, 120)
+
+[node name="background2" type="Sprite2D" parent="." unique_id=1927466483]
+scale = Vector2(9, 9)
+texture = ExtResource("1_4e708")
+region_enabled = true
+region_rect = Rect2(664, 424, 320, 120)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="background2" unique_id=1600487117]
+scale = Vector2(0.4, 0.4)
+tile_map_data = PackedByteArray("AADn/wgAAAABAAYAAAABAAgAAAABAAcAAAACAAgAAAAHAAcAAAADAAgAAAAOAAcAAAAYAAgAAAABAAcAAADn/wkAAAABAAYAAADo/wkAAAACAAYAAADp/wkAAAADAAYAAADq/wkAAAAEAAYAAADr/wkAAAAFAAYAAADs/wkAAAAGAAYAAADt/wkAAAAHAAYAAADu/wkAAAAIAAYAAADv/wkAAAAJAAYAAADw/wkAAAAKAAYAAADx/wkAAAALAAYAAADy/wkAAAAMAAYAAADz/wkAAAANAAYAAAD0/wkAAAACAAYAAAD1/wkAAAACAAYAAAD2/wkAAAADAAYAAAD3/wkAAAAEAAYAAAD4/wkAAAAFAAYAAAD5/wkAAAAGAAYAAAD6/wkAAAAHAAYAAAD7/wkAAAAIAAYAAAD8/wkAAAAJAAYAAAD9/wkAAAAKAAYAAAD+/wkAAAALAAYAAAD//wkAAAAMAAYAAAAAAAkAAAANAAYAAAABAAkAAAABAAcAAAACAAkAAAAFAAcAAAADAAkAAAAOAAcAAAAEAAkAAAACAAYAAAAFAAkAAAADAAYAAAAGAAkAAAAEAAYAAAAHAAkAAAAFAAYAAAAIAAkAAAAGAAYAAAAJAAkAAAAHAAYAAAAKAAkAAAAIAAYAAAALAAkAAAAJAAYAAAAMAAkAAAACAAYAAAANAAkAAAADAAYAAAAOAAkAAAAEAAYAAAAPAAkAAAAFAAYAAAAQAAkAAAAGAAYAAAARAAkAAAAHAAYAAAASAAkAAAAIAAYAAAAUAAkAAAAKAAYAAAAVAAkAAAALAAYAAAAWAAkAAAAMAAYAAAAXAAkAAAANAAYAAAAYAAkAAAABAAcAAAACAP3/AAANAAYAAAACAP7/AAAHAAcAAAACAP//AAAHAAcAAAACAAAAAAAHAAcAAAACAAEAAAAHAAcAAAACAAIAAAAHAAcAAAACAAMAAAAHAAcAAAACAAQAAAAHAAcAAAACAAUAAAAHAAcAAAACAAYAAAAHAAcAAAACAAcAAAAHAAcAAAABAAYAAAABAAcAAAABAAUAAAADAAgAAAABAAQAAAACAAYAAAABAAMAAAABAAcAAAABAAIAAAABAAcAAAABAAEAAAABAAcAAAABAAAAAAABAAcAAAABAP//AAABAAcAAAABAP7/AAABAAcAAAABAAcAAAABAAcAAAABAP3/AAABAAYAAAADAP3/AAAOAAYAAAADAP7/AAAOAAcAAAADAP//AAAOAAcAAAADAAAAAAAOAAcAAAADAAEAAAAOAAcAAAADAAIAAAAOAAcAAAADAAMAAAAOAAcAAAADAAQAAAAOAAcAAAADAAUAAAAOAAcAAAADAAYAAAAOAAcAAAADAAcAAAAOAAcAAADn//7/AAAJAAYAAADo//7/AAAKAAYAAADp//7/AAALAAYAAADq//7/AAAMAAYAAADr//7/AAANAAYAAADs//7/AAAOAAYAAADn////AAAJAAcAAADo////AAAKAAcAAADp////AAALAAcAAADq////AAAMAAcAAADr////AAANAAcAAADs////AAAOAAcAAADo/wAAAAAKAAgAAADp/wAAAAALAAgAAADq/wAAAAAMAAgAAADr/wAAAAANAAgAAADn/wAAAAAJAAgAAAAYAP//AAABAAcAAAAXAAQAAAAEAAYAAAAXAAUAAAAEAAgAAAAYAAMAAAABAAcAAAAYAAUAAAAKAAgAAAAYAAAAAAADAAYAAAAYAAEAAAADAAgAAAAYAAIAAAABAAcAAAAYAAYAAAABAAcAAAAYAAcAAAABAAcAAAAVAAQAAAACAAYAAAAVAAUAAAACAAgAAAAWAAQAAAADAAYAAAAWAAUAAAADAAgAAADn/wcAAAAOAAcAAADn/wYAAAAOAAcAAADn/wUAAAAOAAcAAADn/wQAAAAOAAcAAADn/wMAAAAOAAcAAADn/wIAAAAOAAcAAADn/wEAAAAOAAcAAADn//f/AAAOAAcAAADn//r/AAAOAAcAAADn//n/AAAOAAcAAADn//j/AAAOAAcAAAAYAPf/AAABAAcAAAAYAPj/AAABAAcAAADn//b/AAAFAAgAAADo//b/AAADAAgAAADp//b/AAAEAAgAAADq//b/AAAFAAgAAADr//b/AAAGAAgAAADs//b/AAAHAAgAAADt//b/AAAIAAgAAADu//b/AAAJAAgAAADv//b/AAAKAAgAAADw//b/AAALAAgAAADx//b/AAAMAAgAAADy//b/AAANAAgAAADz//b/AAANAAgAAAD0//b/AAACAAgAAAD1//b/AAADAAgAAAD2//b/AAAEAAgAAAD3//b/AAAFAAgAAAD4//b/AAAGAAgAAAD5//b/AAAHAAgAAAD6//b/AAAIAAgAAAD7//b/AAAJAAgAAAD8//b/AAAKAAgAAAD9//b/AAALAAgAAAD+//b/AAAMAAgAAAAYAPb/AAANAAgAAADn/woAAAADAAcAAADo/woAAAADAAcAAADp/woAAAADAAcAAADq/woAAAADAAcAAADr/woAAAADAAcAAADs/woAAAADAAcAAADt/woAAAADAAcAAADu/woAAAADAAcAAADv/woAAAADAAcAAADw/woAAAADAAcAAADx/woAAAADAAcAAADy/woAAAADAAcAAADz/woAAAADAAcAAAD0/woAAAADAAcAAAD1/woAAAADAAcAAAD2/woAAAADAAcAAAD3/woAAAADAAcAAAD4/woAAAADAAcAAAD5/woAAAADAAcAAAD6/woAAAADAAcAAAD7/woAAAADAAcAAAD8/woAAAADAAcAAAD9/woAAAADAAcAAAD+/woAAAADAAcAAAD//woAAAADAAcAAAAAAAoAAAADAAcAAAABAAoAAAADAAcAAAACAAoAAAADAAcAAAADAAoAAAADAAcAAAAEAAoAAAADAAcAAAAFAAoAAAADAAcAAAAGAAoAAAADAAcAAAAHAAoAAAADAAcAAAAIAAoAAAADAAcAAAAJAAoAAAADAAcAAAAKAAoAAAADAAcAAAALAAoAAAADAAcAAAAMAAoAAAADAAcAAAANAAoAAAADAAcAAAAOAAoAAAADAAcAAAAPAAoAAAADAAcAAAAQAAoAAAADAAcAAAARAAoAAAADAAcAAAASAAoAAAADAAcAAAATAAoAAAADAAcAAAAUAAoAAAADAAcAAAAVAAoAAAADAAcAAAAWAAoAAAADAAcAAAAXAAoAAAADAAcAAAAYAAoAAAADAAcAAAD9/wQAAAABAAYAAAD+/wQAAAACAAYAAAD//wQAAAADAAYAAAAAAAQAAAAEAAYAAAD9/wUAAAABAAgAAAD+/wUAAAACAAgAAAD//wUAAAADAAgAAAAAAAUAAAAEAAgAAAAUAAQAAAAEAAYAAAAUAAUAAAAEAAgAAAARAAQAAAAEAAYAAAARAAUAAAAEAAgAAAASAAQAAAACAAYAAAASAAUAAAACAAgAAAATAAQAAAADAAYAAAATAAUAAAADAAgAAAAOAAQAAAABAAYAAAAOAAUAAAABAAgAAAAPAAQAAAACAAYAAAAPAAUAAAACAAgAAAAQAAQAAAADAAYAAAAQAAUAAAADAAgAAAAYAAQAAAACAAYAAAATAAkAAAAJAAYAAAAVAAgAAgACAAMAABAXAAAAAAACAAYAAAAXAAEAAAACAAgAAAAYAPz/AAAEAAYAAAAYAP3/AAAEAAgAAAAYAP7/AAABAAcAAAAVAPz/AAABAAYAAAAVAP3/AAABAAgAAAAWAPz/AAACAAYAAAAWAP3/AAACAAgAAAAXAPz/AAADAAYAAAAXAP3/AAADAAgAAAASAAAAAAABAAYAAAASAAEAAAABAAgAAAATAAAAAAACAAYAAAATAAEAAAACAAgAAAAUAAAAAAADAAYAAAAUAAEAAAADAAgAAAAVAAAAAAAEAAYAAAAVAAEAAAAEAAgAAAAWAAAAAAACAAYAAAAWAAEAAAACAAgAAAAZAAkAAAAHAAcAAAAZAAoAAAADAAcAAAAaAAkAAAAHAAcAAAAaAAoAAAADAAcAAAAbAAkAAAAOAAcAAAAbAAoAAAADAAcAAAAcAAkAAAAFAAYAAAAcAAoAAAADAAcAAAAdAAkAAAAGAAYAAAAdAAoAAAADAAcAAAAeAAkAAAAHAAYAAAAeAAoAAAADAAcAAAAfAAkAAAAIAAYAAAAfAAoAAAADAAcAAAAgAAkAAAAJAAYAAAAgAAoAAAADAAcAAAAhAAkAAAACAAYAAAAhAAoAAAADAAcAAAAiAAkAAAADAAYAAAAiAAoAAAADAAcAAAAjAAkAAAAEAAYAAAAjAAoAAAADAAcAAAAkAAkAAAAFAAYAAAAkAAoAAAADAAcAAAAlAAkAAAAGAAYAAAAlAAoAAAADAAcAAAAmAAkAAAAHAAYAAAAmAAoAAAADAAcAAAAnAAkAAAAIAAYAAAAnAAoAAAADAAcAAAAoAAkAAAAJAAYAAAAoAAoAAAADAAcAAAApAAkAAAAKAAYAAAApAAoAAAADAAcAAAAqAAkAAAALAAYAAAAqAAoAAAADAAcAAAArAAkAAAAMAAYAAAArAAoAAAADAAcAAAAsAAkAAAANAAYAAAAsAAoAAAADAAcAAAAtAAkAAAACAAYAAAAtAAoAAAADAAcAAAAuAAkAAAADAAYAAAAuAAoAAAADAAcAAAAvAAkAAAAEAAYAAAAvAAoAAAADAAcAAAAwAAkAAAAFAAYAAAAwAAoAAAADAAcAAAAxAAkAAAAGAAYAAAAxAAoAAAADAAcAAAAyAAkAAAAHAAYAAAAyAAoAAAADAAcAAAAzAAkAAAAIAAYAAAAzAAoAAAADAAcAAAA0AAkAAAAJAAYAAAA0AAoAAAADAAcAAAA1AAkAAAACAAYAAAA1AAoAAAADAAcAAAA2AAkAAAADAAYAAAA2AAoAAAADAAcAAAA3AAkAAAACAAYAAAA3AAoAAAADAAcAAAA4AAkAAAADAAYAAAA4AAoAAAADAAcAAAA5AAkAAAAEAAYAAAA5AAoAAAADAAcAAAA6AAkAAAAFAAYAAAA6AAoAAAADAAcAAAA7AAkAAAAGAAYAAAA7AAoAAAADAAcAAAA8AAkAAAAHAAYAAAA8AAoAAAADAAcAAAA9AAkAAAAIAAYAAAA9AAoAAAADAAcAAAA+AAkAAAAJAAYAAAA+AAoAAAADAAcAAAA/AAkAAAACAAYAAAA/AAoAAAADAAcAAABAAAkAAAADAAYAAABAAAoAAAADAAcAAABBAAkAAAAEAAYAAABBAAoAAAADAAcAAABCAAkAAAAFAAYAAABCAAoAAAADAAcAAABDAAkAAAAGAAYAAABDAAoAAAADAAcAAABEAAkAAAAHAAYAAABEAAoAAAADAAcAAABFAAkAAAAIAAYAAABFAAoAAAADAAcAAABGAAkAAAAJAAYAAABGAAoAAAADAAcAAABHAAkAAAAKAAYAAABHAAoAAAADAAcAAABIAAkAAAALAAYAAABIAAoAAAADAAcAAABJAAkAAAAMAAYAAABJAAoAAAADAAcAAABKAAkAAAABAAcAAABKAAoAAAADAAcAAAD///b/AAACAAgAAAAAAPb/AAADAAgAAAABAPb/AAAEAAgAAAACAPb/AAAFAAgAAAADAPb/AAAGAAgAAAAEAPb/AAAHAAgAAAAFAPb/AAAIAAgAAAAGAPb/AAAJAAgAAAAHAPb/AAAKAAgAAAAIAPb/AAALAAgAAAAJAPb/AAAMAAgAAAAKAPb/AAANAAgAAAALAPb/AAACAAgAAAAMAPb/AAADAAgAAAANAPb/AAACAAgAAAAOAPb/AAADAAgAAAAPAPb/AAAEAAgAAAAQAPb/AAAFAAgAAAARAPb/AAAGAAgAAAASAPb/AAAHAAgAAAATAPb/AAAIAAgAAAAUAPb/AAAJAAgAAAAVAPb/AAAKAAgAAAAWAPb/AAALAAgAAAAXAPb/AAAMAAgAAAAZAPb/AAAGAAgAAAAaAPb/AAAGAAgAAAAbAPb/AAAGAAgAAAAcAPb/AAAGAAgAAAAdAPb/AAAGAAgAAAAeAPb/AAAGAAgAAAAfAPb/AAAGAAgAAAAgAPb/AAAGAAgAAAAhAPb/AAAGAAgAAAAiAPb/AAAGAAgAAAAjAPb/AAAGAAgAAAAkAPb/AAAGAAgAAAAlAPb/AAAGAAgAAAAmAPb/AAAGAAgAAAAnAPb/AAAGAAgAAAAoAPb/AAAGAAgAAAApAPb/AAAGAAgAAAAqAPb/AAAGAAgAAAArAPb/AAAGAAgAAAAsAPb/AAAGAAgAAAAtAPb/AAAGAAgAAAAuAPb/AAAGAAgAAAAvAPb/AAAGAAgAAAAwAPb/AAAGAAgAAAAxAPb/AAAGAAgAAAAyAPb/AAAGAAgAAAAzAPb/AAAGAAgAAAA0APb/AAAGAAgAAAA1APb/AAAGAAgAAAA2APb/AAAGAAgAAAA3APb/AAAGAAgAAAA4APb/AAAGAAgAAAA5APb/AAAGAAgAAAA6APb/AAAGAAgAAAA7APb/AAAGAAgAAAA8APb/AAAGAAgAAAA9APb/AAAGAAgAAAA+APb/AAAGAAgAAAA/APb/AAAGAAgAAABAAPb/AAAGAAgAAABBAPb/AAAGAAgAAABCAPb/AAAGAAgAAABDAPb/AAAGAAgAAABEAPb/AAAGAAgAAABFAPb/AAAGAAgAAABGAPb/AAAGAAgAAABHAPb/AAAGAAgAAABIAPb/AAAGAAgAAABJAPb/AAAGAAgAAABKAPb/AAAGAAgAAAAaAPz/AAANAAYAAAAbAPz/AAAOAAYAAAAbAP3/AAAOAAcAAAAbAP7/AAAOAAcAAAAbAP//AAAOAAcAAAAbAAAAAAAOAAcAAAAbAAEAAAAOAAcAAAAbAAIAAAAOAAcAAAAbAAMAAAAOAAcAAAAbAAQAAAAOAAcAAAAbAAUAAAAOAAcAAAAbAAYAAAAOAAcAAAAbAAcAAAAOAAcAAAAbAAgAAAAOAAcAAAAZAPz/AAALAAYAAAAaAAQAAAAHAAcAAAAaAAMAAAAHAAcAAAAaAAIAAAAHAAcAAAAaAAEAAAAHAAcAAAAaAAAAAAAHAAcAAAAaAP//AAAHAAcAAAAaAP7/AAAHAAcAAAAaAP3/AAAHAAcAAAAZAP3/AAAHAAcAAAAZAP7/AAAHAAcAAAAZAP//AAAHAAcAAAAZAAAAAAAHAAcAAAAZAAEAAAAHAAcAAAAZAAIAAAAHAAcAAAAZAAMAAAAHAAcAAAAZAAQAAAAHAAcAAAAZAAUAAAAHAAcAAAAZAAYAAAAHAAcAAAAZAAcAAAAHAAcAAAAZAAgAAAAHAAcAAAAaAAgAAAAHAAcAAAAaAAcAAAAHAAcAAAAaAAYAAAAHAAcAAAAaAAUAAAAHAAcAAAAgAPz/AAABAAYAAAAgAP3/AAABAAcAAAAgAP7/AAABAAgAAAAhAPz/AAACAAYAAAAhAP3/AAACAAcAAAAhAP7/AAACAAgAAAAiAPz/AAADAAYAAAAiAP3/AAADAAcAAAAiAP7/AAADAAgAAAAjAPz/AAAEAAYAAAAjAP3/AAAEAAcAAAAjAP7/AAAEAAgAAAAkAPz/AAAFAAYAAAAkAP3/AAAFAAcAAAAkAP7/AAAFAAgAAAAlAPz/AAAGAAYAAAAlAP3/AAAGAAcAAAAlAP7/AAAGAAgAAAAmAPz/AAAHAAYAAAAmAP3/AAAHAAcAAAAmAP7/AAAHAAgAAAAnAPz/AAAIAAYAAAAnAP3/AAAIAAcAAAAnAP7/AAAIAAgAAAAoAPz/AAAJAAYAAAAoAP3/AAAJAAcAAAAoAP7/AAAJAAgAAAApAPz/AAAKAAYAAAApAP3/AAAKAAcAAAApAP7/AAAKAAgAAAAqAPz/AAALAAYAAAAqAP3/AAALAAcAAAAqAP7/AAALAAgAAAArAPz/AAAMAAYAAAArAP3/AAAMAAcAAAArAP7/AAAMAAgAAAAsAPz/AAANAAYAAAAsAP3/AAANAAcAAAAsAP7/AAANAAgAAAAtAPz/AAAOAAYAAAAtAP3/AAAOAAcAAAAtAP7/AAAOAAgAAAAvAAMAAAABAAYAAAAvAAQAAAABAAcAAAAvAAUAAAABAAgAAAAwAAMAAAACAAYAAAAwAAQAAAACAAcAAAAwAAUAAAACAAgAAAAxAAMAAAADAAYAAAAxAAQAAAADAAcAAAAxAAUAAAADAAgAAAAyAAMAAAAEAAYAAAAyAAQAAAAEAAcAAAAyAAUAAAAEAAgAAAAzAAMAAAAFAAYAAAAzAAQAAAAFAAcAAAAzAAUAAAAFAAgAAAA0AAMAAAAGAAYAAAA0AAQAAAAGAAcAAAA0AAUAAAAGAAgAAAA1AAMAAAAHAAYAAAA1AAQAAAAHAAcAAAA1AAUAAAAHAAgAAAA2AAMAAAAIAAYAAAA2AAQAAAAIAAcAAAA2AAUAAAAIAAgAAAA3AAMAAAAJAAYAAAA3AAQAAAAJAAcAAAA3AAUAAAAJAAgAAAA4AAMAAAAKAAYAAAA4AAQAAAAKAAcAAAA4AAUAAAAKAAgAAAA5AAMAAAALAAYAAAA5AAQAAAALAAcAAAA5AAUAAAALAAgAAAA6AAMAAAAMAAYAAAA6AAQAAAAMAAcAAAA6AAUAAAAMAAgAAAA7AAMAAAANAAYAAAA7AAQAAAANAAcAAAA7AAUAAAANAAgAAAA8AAMAAAAOAAYAAAA8AAQAAAAOAAcAAAA8AAUAAAAOAAgAAAA9APz/AAABAAYAAAA9AP3/AAABAAcAAAA9AP7/AAABAAgAAAA+APz/AAACAAYAAAA+AP3/AAACAAcAAAA+AP7/AAACAAgAAAA/APz/AAADAAYAAAA/AP3/AAADAAcAAAA/AP7/AAADAAgAAABAAPz/AAAEAAYAAABAAP3/AAAEAAcAAABAAP7/AAAEAAgAAABBAPz/AAAFAAYAAABBAP3/AAAFAAcAAABBAP7/AAAFAAgAAABCAPz/AAAGAAYAAABCAP3/AAAGAAcAAABCAP7/AAAGAAgAAABDAPz/AAAHAAYAAABDAP3/AAAHAAcAAABDAP7/AAAHAAgAAABEAPz/AAAIAAYAAABEAP3/AAAIAAcAAABEAP7/AAAIAAgAAABFAPz/AAAJAAYAAABFAP3/AAAJAAcAAABFAP7/AAAJAAgAAABGAPz/AAAKAAYAAABGAP3/AAAKAAcAAABGAP7/AAAKAAgAAABHAPz/AAALAAYAAABHAP3/AAALAAcAAABHAP7/AAALAAgAAABIAPz/AAAMAAYAAABIAP3/AAAMAAcAAABIAP7/AAAMAAgAAABJAPz/AAANAAYAAABJAP3/AAANAAcAAABJAP7/AAANAAgAAABKAPz/AAAOAAYAAABKAP3/AAAOAAcAAABKAP7/AAAOAAgAAAAgAAYAAAALAAsAAAAhAAYAAAALAAsAAAAlAAYAAAALAAsAAAAmAAYAAAALAAsAAAAqAAYAAAALAAsAAAArAAYAAAALAAsAAABJAAYAAAALAAsAAABKAAYAAAABAAcAAABKAP//AAABAAcAAABKAAAAAAABAAcAAABKAAEAAAABAAcAAABKAAIAAAABAAcAAABKAAMAAAABAAcAAABKAAQAAAABAAcAAABKAAUAAAABAAcAAABKAAcAAAABAAcAAABKAAgAAAABAAcAAABIAAYAAAALAAsAAABHAAYAAAALAAsAAABFAAYAAAALAAsAAABDAAYAAAALAAsAAABBAAYAAAALAAsAAAA/AAYAAAALAAsAAAAcAAgAAwAAAAAAAAAdAAgAAwAAAAAAAAAeAAgAAwAAAAAAAAAfAAgAAwAAAAAAAAAgAAgAAwAAAAAAAAAhAAgAAwAAAAAAAAAiAAgAAwAAAAAAAAAjAAgAAwAAAAAAAAAkAAgAAwAAAAAAAAAlAAgAAwAAAAAAAAAmAAgAAwAAAAAAAAAnAAgAAwAAAAAAAAAoAAgAAwAAAAAAAAApAAgAAwAAAAAAAAAqAAgAAwAAAAAAAAArAAgAAwAAAAAAAAAsAAgAAwAAAAAAAAAtAAgAAwAAAAAAAAAuAAgAAwAAAAAAAAAvAAgAAwAAAAAAAAAwAAgAAwAAAAAAAAAxAAgAAwAAAAAAAAAyAAgAAwAAAAAAAAAzAAgAAwAAAAAAAAA0AAgAAwAAAAAAAAA1AAgAAwAAAAAAAAA2AAgAAwAAAAAAAAA3AAgAAwAAAAAAAAA4AAgAAwAAAAAAAAA5AAgAAwAAAAAAAAA6AAgAAwAAAAAAAAA7AAgAAwAAAAAAAAA8AAgAAwAAAAAAAAA9AAgAAwAAAAAAAAA+AAgAAwAAAAAAAAA/AAgAAwAAAAAAAABAAAgAAwAAAAAAAABBAAgAAwAAAAAAAABCAAgAAwAAAAAAAABDAAgAAwAAAAAAAABEAAgAAwAAAAAAAABFAAgAAwAAAAAAAABGAAgAAwAAAAAAAABHAAgAAwAAAAAAAABIAAgAAwAAAAAAAABJAAgAAwAAAAAAAADs/wAAAAAOAAgAAAA=")
+tile_set = SubResource("TileSet_ktxv1")
+
+[node name="Lava" type="Lava" parent="." unique_id=1236091824]
+position = Vector2(-9.536743e-07, -9.536743e-07)
+scale = Vector2(9, 9)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lava" unique_id=842713331]
+position = Vector2(326.3889, 54.333332)
+shape = SubResource("RectangleShape2D_41l8g")
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=1749089058]
+position = Vector2(-1389, -152)
+
+[node name="Puerta" type="Puerta" parent="." unique_id=462475155 groups=["Player"]]
+position = Vector2(3144, -161)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Puerta" unique_id=731210173]
+position = Vector2(1106, -113)
+shape = SubResource("RectangleShape2D_wtqnk")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=529385370]
+scale = Vector2(3.6000001, 3.6000001)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=12823990]
+position = Vector2(-410.55554, -56.527775)
+shape = SubResource("RectangleShape2D_u060g")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=504173276]
+position = Vector2(1209.9998, -103.472206)
+shape = SubResource("RectangleShape2D_oaov6")

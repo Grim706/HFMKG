@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://cfutj8iq8lqip"]
+
+[ext_resource type="Texture2D" uid="uid://oggo3pist4se" path="res://Assets/moneda y consumibles/coins-chests-etc-2-0-noborders.png" id="1_6eux1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j4g2v"]
+atlas = ExtResource("1_6eux1")
+region = Rect2(256, 544, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m5mi3"]
+atlas = ExtResource("1_6eux1")
+region = Rect2(272, 544, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_115wg"]
+atlas = ExtResource("1_6eux1")
+region = Rect2(288, 544, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nm2s3"]
+atlas = ExtResource("1_6eux1")
+region = Rect2(304, 544, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0tglm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j4g2v")
+}],
+"loop": 0,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m5mi3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_115wg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nm2s3")
+}],
+"loop": 0,
+"name": &"Open",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0tglm"]
+size = Vector2(16, 16)
+
+[node name="Cofre" type="Cofre" unique_id=1639808296]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=23125254]
+sprite_frames = SubResource("SpriteFrames_0tglm")
+animation = &"Open"
+autoplay = "Idle"
+frame = 2
+frame_progress = 1.0
+
+[node name="Area2D" type="Area2D" parent="." unique_id=38077790]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=194174134]
+shape = SubResource("RectangleShape2D_0tglm")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=271434277]

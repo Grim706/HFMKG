@@ -37,10 +37,22 @@ void TopScores::submit_score(const String& player, int score) {
         return;
     }
 
-    if (heap.top() < candidate) {
+    if (candidate.score >= heap.top().score) {
         heap.get();
         heap.insert(std::move(candidate));
     }
+}
+
+bool TopScores::can_submit_score(int score) const {
+    if (score <= 0) {
+        return false;
+    }
+
+    if (!heap.is_full()) {
+        return true;
+    }
+
+    return score >= heap.top().score;
 }
 
 Array TopScores::get_ranking() {

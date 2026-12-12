@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://2yhmolj1q46f"]
+
+[ext_resource type="Texture2D" uid="uid://bieylpy0la17c" path="res://Assets/Ninja Asset Pack/Ninja Asset Pack/Ninja/Sprites/Sprite Sheets/throw-Sheet.png" id="1_pthnq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8y0me"]
+size = Vector2(20, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fycq0"]
+atlas = ExtResource("1_pthnq")
+region = Rect2(112, 14, 8, 7)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pm51o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fycq0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Proyectil" type="Proyectil" unique_id=1998016021]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1285184169]
+position = Vector2(0, 3.5)
+shape = SubResource("RectangleShape2D_8y0me")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=336114707]
+z_index = 2
+position = Vector2(1.1920929e-07, 0)
+scale = Vector2(2.2510376, 1.8212587)
+sprite_frames = SubResource("SpriteFrames_pm51o")

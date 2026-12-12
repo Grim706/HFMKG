@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://5fdash2m6y4c"]
+
+[ext_resource type="PackedScene" uid="uid://dadw8roegckx1" path="res://Scenes/mapa.tscn" id="1_ocpi0"]
+[ext_resource type="PackedScene" uid="uid://ck0pwi8kepej2" path="res://Scenes/player.tscn" id="2_k4grl"]
+[ext_resource type="PackedScene" uid="uid://bhil8w5wdgk6x" path="res://Scenes/MenuPausa.tscn" id="3_k4grl"]
+[ext_resource type="PackedScene" uid="uid://cfutj8iq8lqip" path="res://Scenes/cofre.tscn" id="4_ocpi0"]
+
+[node name="SetDePrueba" type="SetDePrueba" unique_id=1818110880]
+
+[node name="ContenedorMapa" parent="." unique_id=946620708 instance=ExtResource("1_ocpi0")]
+
+[node name="Player" parent="." unique_id=1520291925 instance=ExtResource("2_k4grl")]
+position = Vector2(-1497, -177)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1992922370]
+layer = 3
+
+[node name="Control" parent="CanvasLayer" unique_id=195754610 instance=ExtResource("3_k4grl")]
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="Cofre" parent="." unique_id=1710621336 instance=ExtResource("4_ocpi0")]
+position = Vector2(-1715, -101)

@@ -8,12 +8,13 @@
 #include <godot_cpp/classes/node2d.hpp>
 #include <godot_cpp/classes/packed_scene.hpp>
 #include <godot_cpp/classes/ref.hpp>
-#include <godot_cpp/classes/timer.hpp>
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/variant/node_path.hpp>
 #include <godot_cpp/variant/vector2.hpp>
 #include <godot_cpp/classes/sprite2d.hpp>
 #include <godot_cpp/classes/animated_sprite2d.hpp>
+#include <godot_cpp/classes/shader.hpp>
+#include <godot_cpp/classes/shader_material.hpp>
 
 using namespace godot;
 
@@ -21,20 +22,25 @@ class Bandido : public CharacterBody2D {
     GDCLASS(Bandido, CharacterBody2D)
 
 private:
-    double speed = 50.0;
+    double speed = 20.0;
     bool puede_disparar = false;
     Sprite2D *sprite = nullptr;
     Node2D *player = nullptr;
     Marker2D *marker = nullptr;
     AnimatedSprite2D *anim_sprite = nullptr;
-    Timer *timer = nullptr;
     Area2D *vision = nullptr;
-    static constexpr double GRAVEDAD = 15.0;
+    double tiempo_disparo = 1.1;
+    double cooldown_disparo = 1.5;
+    double attack_timer = 0.0;
+    double cooldown_disparo_timer = 0.0;
+    bool disparo_realizado = false;
+    static constexpr double GRAVEDAD = 980.0;
     Ref<PackedScene> proyectil_scene;
     NodePath proyectil_scene_path = NodePath("res://Scenes/proyectil.tscn");
-
+     Ref<ShaderMaterial> flash_material;
+    double flash_timer = 0.0;
     void seguir_jugador();
-    void disparar();
+    bool disparar();
 
     int health = 100;
     bool is_hit = false;
@@ -55,18 +61,23 @@ public:
 
     void set_speed(double p_speed);
     double get_speed() const;
+    void set_tiempo_disparo(double p_tiempo);
+    double get_tiempo_disparo() const;
+    void set_cooldown_disparo(double p_cooldown);
+    double get_cooldown_disparo() const;
 
     void set_proyectil_scene_path(const NodePath &p_path);
     NodePath get_proyectil_scene_path() const;
 
     void _on_vision_body_entered(Node *body);
     void _on_vision_body_exited(Node *body);
-    void _on_timer_timeout();
 
     void _on_atac_body_entered(Node *body);
     void _on_atac_body_exited(Node *body);
     void _on_animation_finished();
-
+    void trigger_hit_flash(double duration);
+    void update_hit_flash(double delta);
+    void clear_hit_flash();
     void damage_enemy(int damage, Node2D *source = nullptr);
     void hit_enemy(Node2D *source = nullptr);
 

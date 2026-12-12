@@ -16,13 +16,20 @@ void Bandido::_bind_methods() {
     ClassDB::bind_method(D_METHOD("get_speed"), &Bandido::get_speed);
     ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "speed"), "set_speed", "get_speed");
 
+    ClassDB::bind_method(D_METHOD("set_tiempo_disparo", "p_tiempo"), &Bandido::set_tiempo_disparo);
+    ClassDB::bind_method(D_METHOD("get_tiempo_disparo"), &Bandido::get_tiempo_disparo);
+    ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "tiempo_disparo"), "set_tiempo_disparo", "get_tiempo_disparo");
+
+    ClassDB::bind_method(D_METHOD("set_cooldown_disparo", "p_cooldown"), &Bandido::set_cooldown_disparo);
+    ClassDB::bind_method(D_METHOD("get_cooldown_disparo"), &Bandido::get_cooldown_disparo);
+    ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "cooldown_disparo"), "set_cooldown_disparo", "get_cooldown_disparo");
+
     ClassDB::bind_method(D_METHOD("set_proyectil_scene_path", "p_path"), &Bandido::set_proyectil_scene_path);
     ClassDB::bind_method(D_METHOD("get_proyectil_scene_path"), &Bandido::get_proyectil_scene_path);
     ADD_PROPERTY(PropertyInfo(Variant::NODE_PATH, "proyectil_scene_path"), "set_proyectil_scene_path", "get_proyectil_scene_path");
 
     ClassDB::bind_method(D_METHOD("_on_vision_body_entered", "body"), &Bandido::_on_vision_body_entered);
     ClassDB::bind_method(D_METHOD("_on_vision_body_exited", "body"), &Bandido::_on_vision_body_exited);
-    ClassDB::bind_method(D_METHOD("_on_timer_timeout"), &Bandido::_on_timer_timeout);
      //ClassDB::bind_method(D_METHOD("_on_atac_body_entered", "body"), &Bandido::_on_atac_body_entered);
    // ClassDB::bind_method(D_METHOD("_on_atac_body_exited", "body"), &Bandido::_on_atac_body_exited);
     ClassDB::bind_method(D_METHOD("_on_animation_finished"), &Bandido::_on_animation_finished);
@@ -35,22 +42,21 @@ void Bandido::_ready() {
     String ruta = String(proyectil_scene_path);
     proyectil_scene = ResourceLoader::get_singleton()->load(ruta);
     if (proyectil_scene.is_valid()) {
-        UtilityFunctions::print("Bandido: proyectil cargado correctamente desde -> ", ruta);
+        //UtilityFunctions::print("Bandido: proyectil cargado correctamente desde -> ", ruta);
     } else {
-        UtilityFunctions::print("Bandido: ERROR al cargar proyectil desde -> ", ruta);
+       // UtilityFunctions::print("Bandido: ERROR al cargar proyectil desde -> ", ruta);
     }
 } else {
-    UtilityFunctions::print("Bandido: proyectil_scene_path esta vacio");
+   // UtilityFunctions::print("Bandido: proyectil_scene_path esta vacio");
 }
     if (Engine::get_singleton()->is_editor_hint()) {
         return;
     }
 
     marker = get_node<Marker2D>(NodePath("Marker2D"));
-    timer = get_node<Timer>(NodePath("Timer"));
     vision = get_node<Area2D>(NodePath("Vision"));
     anim_sprite = get_node<AnimatedSprite2D>(NodePath("AnimatedSprite2D"));
-  
+    
 
     if (anim_sprite != nullptr) {
     Callable cb(this, "_on_animation_finished");
@@ -62,6 +68,27 @@ void Bandido::_ready() {
     if (!proyectil_scene_path.is_empty()) {
         proyectil_scene = ResourceLoader::get_singleton()->load(String(proyectil_scene_path));
     }
+    Ref<Shader> hit_shader;
+    hit_shader.instantiate();
+    hit_shader->set_code(R"(
+        shader_type canvas_item;
+
+        uniform float flash_intensity : hint_range(0.0, 1.0) = 0.0;
+        uniform vec4 flash_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+
+        void fragment() {
+            vec4 tex_color = texture(TEXTURE, UV);
+            vec3 mixed_rgb = mix(tex_color.rgb, flash_color.rgb, flash_intensity);
+            COLOR = vec4(mixed_rgb, tex_color.a);
+        }
+    )");
+
+    flash_material.instantiate();
+    flash_material->set_shader(hit_shader);
+    flash_material->set_shader_parameter("flash_intensity", 0.0);
+    flash_material->set_shader_parameter("flash_color", Color(1.0, 1.0, 1.0, 1.0));
+
+    anim_sprite->set_material(flash_material);
 
     if (vision != nullptr) {
         Callable enter_cb(this, "_on_vision_body_entered");
@@ -75,12 +102,6 @@ void Bandido::_ready() {
         }
     }
 
-    if (timer != nullptr) {
-        Callable timeout_cb(this, "_on_timer_timeout");
-        if (!timer->is_connected("timeout", timeout_cb)) {
-            timer->connect("timeout", timeout_cb);
-        }
-    }
 }
 
 void Bandido::seguir_jugador() {
@@ -95,7 +116,6 @@ void Bandido::seguir_jugador() {
 
     if (is_hit) {
         // Conserva el retroceso horizontal del golpe mientras aplica gravedad
-       
         set_velocity(vel);
         return;
     }
@@ -103,8 +123,8 @@ void Bandido::seguir_jugador() {
     if (player != nullptr && puede_disparar) {
         double dx = player->get_global_position().x - get_global_position().x;
         if (std::abs(dx) > 8.0) {
-            mirar_derecha = (dx > 0.0);
-            vel.x = mirar_derecha ? speed : -speed;
+            mirar_derecha = (dx < 0.0);
+            vel.x = mirar_derecha ? -speed : speed;
 
             if (anim_sprite != nullptr) {
                 // Ajusta a !mirar_derecha si el sprite base del Bandido mira a la derecha
@@ -113,7 +133,7 @@ void Bandido::seguir_jugador() {
 
             if (marker != nullptr) {
                 Vector2 m_pos = marker->get_position();
-                m_pos.x = mirar_derecha ? std::abs(m_pos.x) : -std::abs(m_pos.x);
+                m_pos.x = mirar_derecha ? -std::abs(m_pos.x) : std::abs(m_pos.x);
                 marker->set_position(m_pos);
             }
         } else {
@@ -138,11 +158,32 @@ void Bandido::seguir_jugador() {
 
     set_velocity(vel);
 }
+void Bandido::trigger_hit_flash(double duration) {
+    flash_timer = duration;
+    if (flash_material.is_valid()) {
+        flash_material->set_shader_parameter("flash_intensity", 1.0);
+    }
+}
+
+void Bandido::update_hit_flash(double delta) {
+    if (flash_timer <= 0.0) {
+        return;
+    }
+
+    flash_timer -= delta;
+    if (flash_timer <= 0.0) {
+        flash_timer = 0.0;
+        if (flash_material.is_valid()) {
+            flash_material->set_shader_parameter("flash_intensity", 0.0);
+        }
+    }
+}
 
 void Bandido::_on_vision_body_entered(Node *body) {
     if (body == nullptr || is_hit || is_dead) {
         return;
     }
+ 
 
     if (body->is_in_group("Player")) {
         player = Object::cast_to<Node2D>(body);
@@ -160,19 +201,16 @@ void Bandido::_on_vision_body_entered(Node *body) {
     }
 }
 
-void Bandido::disparar() {
+bool Bandido::disparar() {
    if (!puede_disparar || is_hit || is_dead || player == nullptr || marker == nullptr || !proyectil_scene.is_valid()) {
-        return;
+        return false;
     }
 //UtilityFunctions::print("DISPARANDO bala desde Marker2D!");
-/*
+
     Node *instancia = proyectil_scene->instantiate();
     Node2D *bala = Object::cast_to<Node2D>(instancia);
     if (bala == nullptr) {
-        if (instancia != nullptr) {
-          //  instancia->queue_free();
-        }
-        return;
+        return false;
     }
 
    Vector2 origen = marker->get_global_position();
@@ -188,14 +226,41 @@ void Bandido::disparar() {
 
     bala->set_global_position(origen);
     bala->set("direccion", dir);
-*/
+    return true;
 }
 
 void Bandido::_physics_process(double delta) {
   if (Engine::get_singleton()->is_editor_hint()) {
         return;
     }
-  
+     update_hit_flash(delta);   
+
+    if (cooldown_disparo_timer > 0.0) {
+        cooldown_disparo_timer = cooldown_disparo_timer > delta ? cooldown_disparo_timer - delta : 0.0;
+    }
+
+    if (atacando) {
+        attack_timer += delta;
+        if (!disparo_realizado && attack_timer >= tiempo_disparo &&
+            puede_disparar && player != nullptr && !is_hit && !is_dead) {
+            disparo_realizado = true;
+            if (disparar()) {
+                cooldown_disparo_timer = cooldown_disparo;
+            }
+        }
+    } else if (puede_disparar && player != nullptr && !is_hit && !is_dead &&
+               cooldown_disparo_timer <= 0.0 && anim_sprite != nullptr) {
+        atacando = true;
+        attack_timer = 0.0;
+        disparo_realizado = false;
+        anim_sprite->play("Attack");
+    }
+    /*
+    if(mirar_derecha)
+    marker->set_position(Vector2(0.0, 24.0));
+    else
+    marker->set_position(Vector2(0.0, -24.0));
+*/
     seguir_jugador();
     move_and_slide();
 }
@@ -206,6 +271,22 @@ void Bandido::set_speed(double p_speed) {
 
 double Bandido::get_speed() const {
     return speed;
+}
+
+void Bandido::set_tiempo_disparo(double p_tiempo) {
+    tiempo_disparo = p_tiempo > 0.0 ? p_tiempo : 0.0;
+}
+
+double Bandido::get_tiempo_disparo() const {
+    return tiempo_disparo;
+}
+
+void Bandido::set_cooldown_disparo(double p_cooldown) {
+    cooldown_disparo = p_cooldown > 0.0 ? p_cooldown : 0.0;
+}
+
+double Bandido::get_cooldown_disparo() const {
+    return cooldown_disparo;
 }
 
 void Bandido::set_proyectil_scene_path(const NodePath &p_path) {
@@ -226,37 +307,14 @@ void Bandido::_on_vision_body_exited(Node *body) {
     if (body == player || body->is_in_group("Player")) {
         puede_disparar = false;
         player = nullptr;
+        atacando = false;
+        attack_timer = 0.0;
+        disparo_realizado = false;
         if (anim_sprite != nullptr) {
             anim_sprite->play("idle");
         }
     }
 }
-
-
-
-void Bandido::_on_timer_timeout() {
-//UtilityFunctions::print("Timer timeout -> puede_disparar: ", puede_disparar, " player_valido: ", (player != nullptr));
-   if (puede_disparar && !is_hit && !is_dead && player != nullptr) {
-        disparar();
-    }
-}
-
-/*void Bandido::_on_atac_body_entered(Node *body) {
-    if (body == nullptr|| is_hit || is_dead) {
-        return;
-    }
-
-    if (body->is_in_group("Player")) {
-        atacando = true;
-        if (anim_sprite == nullptr) {
-            anim_sprite = get_node<AnimatedSprite2D>(NodePath("AnimatedSprite2D"));
-        }
-        if (anim_sprite != nullptr) {
-            anim_sprite->set_flip_h(mirar_derecha);
-            anim_sprite->play("attack");
-        }
-    }
-}*/
 
 
 
@@ -266,7 +324,13 @@ void Bandido::_on_animation_finished() {
     }
 
     StringName anim_name = anim_sprite->get_animation();
-    if (anim_name == StringName("Hit") && !is_dead) {
+    if (anim_name == StringName("Attack")) {
+        if (!disparo_realizado) {
+            cooldown_disparo_timer = cooldown_disparo;
+        }
+        atacando = false;
+        attack_timer = 0.0;
+    } else if (anim_name == StringName("Hit") && !is_dead) {
          UtilityFunctions::print(
     "si"
     );
@@ -293,7 +357,7 @@ void Bandido::_on_animation_finished() {
 }
 
 void Bandido::damage_enemy(int damage, Node2D *source) {
-    UtilityFunctions::print("Bandido damage_enemy recibido -> dmg: ", damage, " health antes: ", health);
+   // UtilityFunctions::print("Bandido damage_enemy recibido -> dmg: ", damage, " health antes: ", health);
     if (is_dead) {
         return;
     }
@@ -325,7 +389,7 @@ void Bandido::damage_enemy(int damage, Node2D *source) {
         }
         return;
     }
-
+    trigger_hit_flash(0.12);
     hit_enemy(source);
 }
 

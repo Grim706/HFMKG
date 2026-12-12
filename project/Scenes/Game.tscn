@@ -1,7 +1,16 @@
 [gd_scene format=3 uid="uid://bx8r8del60g25"]
 
 [ext_resource type="PackedScene" uid="uid://dadw8roegckx1" path="res://Scenes/mapa.tscn" id="1_iukft"]
+[ext_resource type="PackedScene" uid="uid://ck0pwi8kepej2" path="res://Scenes/player.tscn" id="2_gl6un"]
+[ext_resource type="AudioStream" uid="uid://01xosq0y14m7" path="res://Assets/BandaSonora/juego/Dungeon 04.ogg" id="3_j5yw3"]
 
-[node name="GameState" type="GameState" unique_id=1666430264]
+[node name="GameManager" type="GameManager" unique_id=336164525]
 
-[node name="map" parent="." unique_id=946620708 instance=ExtResource("1_iukft")]
+[node name="ContenedorMapa" parent="." unique_id=946620708 instance=ExtResource("1_iukft")]
+
+[node name="Player" parent="." unique_id=1520291925 instance=ExtResource("2_gl6un")]
+position = Vector2(-67, -13)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1672555547]
+stream = ExtResource("3_j5yw3")
+autoplay = true

@@ -2,30 +2,43 @@
 
 #include <godot_cpp/classes/character_body2d.hpp>
 #include <godot_cpp/classes/area2d.hpp>
+#include <godot_cpp/classes/input_event.hpp>
 #include <godot_cpp/classes/character_body2d.hpp>
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/classes/texture_progress_bar.hpp>
 #include <godot_cpp/classes/texture_progress_bar.hpp>
 #include <godot_cpp/classes/animated_sprite2d.hpp>
 #include <godot_cpp/classes/collision_shape2d.hpp>
+#include <godot_cpp/classes/packed_scene.hpp>
+#include <godot_cpp/variant/node_path.hpp>
+#include <godot_cpp/classes/node.hpp>
 namespace godot {
 
 class Player : public CharacterBody2D {
     GDCLASS(Player, CharacterBody2D);
 
 private:
-    double speed = 100.0;
-    double jump_velocity = -300.0;
+    double speed = 200.0;
+    double jump_velocity = -400.0;
+    const double tiempo_lanzamiento_kunai = 0.25;
     int health = 100;
     bool atackar = false;
+    bool lanzando_kunai = false;
+    bool kunai_lanzado = false;
+    bool is_dead = false;
+    double tiempo_lanzamiento = 0.0;
     Area2D *hurtbox = nullptr;
     AnimatedSprite2D *anim_sprite = nullptr;
     TextureProgressBar *health_bar = nullptr;
-    NodePath health_bar_path = NodePath("../CanvasLayer2/Health/TextureProgressBar");
+    NodePath health_bar_path = NodePath("CanvasLayer/BarraVida");
     CollisionShape2D *area_collision = nullptr;
     Area2D *area_2d = nullptr;
+    Area2D *interact_area = nullptr;
+    Ref<PackedScene> proyectil_scene;
+    NodePath proyectil_scene_path = NodePath("res://Scenes/Kunai.tscn");
     bool hitPlayer = false;
      Vector2 velocity = Vector2(0, 0);
+    Node *current_interactable = nullptr;
      int score = 0;
 //AnimatedSprite2D* animated_sprite = nullptr;
 protected:
@@ -37,6 +50,9 @@ public:
     void _ready() override; // 3. Añade _ready para buscar el nodo
     void _physics_process(double delta) override;
     void damage_player(int damage, Node2D *source = nullptr);
+    void set_proyectil_scene_path(const NodePath &p_path);
+    NodePath get_proyectil_scene_path() const;
+    void lanzar_proyectil();
     void _on_hurtbox_area_entered(Area2D *area);
     void set_health(int p_health);
     int get_health() const;
@@ -47,10 +63,14 @@ public:
     bool _on_animation_finished();
     void evaluar_cuerpo_golpe(Node *body);
     void HitPlayer(Node2D *source = nullptr);
-    void add_score(int amount) { score += amount; }
+    void add_score(int amount);
     int get_score() const { return score; }
-
+    void AjustarCamara();
     void Game_Over();
+    void HitLava(double impulso_y = -300.0);
+    void _on_interact_area_entered(Area2D *p_area);
+    void _on_interact_area_exited(Area2D *p_area);
+    void _unhandled_input(const Ref<InputEvent> &p_event) override;
 };
 
 }

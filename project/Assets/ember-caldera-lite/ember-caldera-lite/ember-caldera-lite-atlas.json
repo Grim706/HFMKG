@@ -1,0 +1,396 @@
+{
+  "name": "Ember Caldera Lite",
+  "tile": 16,
+  "image": "ember-caldera-lite-sheet.png",
+  "size": {
+    "w": 256,
+    "h": 144
+  },
+  "frames": {
+    "rock": {
+      "x": 0,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    "rock_rough": {
+      "x": 16,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    "ash": {
+      "x": 32,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    "ash_embers": {
+      "x": 48,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    "lava_0": {
+      "x": 64,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    "lava_1": {
+      "x": 80,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    "lava_2": {
+      "x": 96,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    "lava_3": {
+      "x": 112,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    "lava_hot_0": {
+      "x": 128,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    "lava_hot_1": {
+      "x": 144,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    "lava_hot_2": {
+      "x": 160,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    "lava_hot_3": {
+      "x": 176,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    "crust": {
+      "x": 192,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    "rock_lava_nw": {
+      "x": 208,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    "rock_lava_n": {
+      "x": 224,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    "rock_lava_ne": {
+      "x": 240,
+      "y": 0,
+      "w": 16,
+      "h": 16
+    },
+    "rock_lava_w": {
+      "x": 0,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    "rock_lava_e": {
+      "x": 16,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    "rock_lava_sw": {
+      "x": 32,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    "rock_lava_s": {
+      "x": 48,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    "rock_lava_se": {
+      "x": 64,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    "rock_lava_in_nw": {
+      "x": 80,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    "rock_lava_in_ne": {
+      "x": 96,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    "rock_lava_in_sw": {
+      "x": 112,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    "rock_lava_in_se": {
+      "x": 128,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    "bridge_h": {
+      "x": 144,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    "bridge_v": {
+      "x": 160,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    "boulder": {
+      "x": 176,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    "boulder_molten": {
+      "x": 192,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    "obsidian_spire": {
+      "x": 208,
+      "y": 16,
+      "w": 16,
+      "h": 32
+    },
+    "crystal_cluster": {
+      "x": 224,
+      "y": 16,
+      "w": 16,
+      "h": 16
+    },
+    "tree_charred": {
+      "x": 0,
+      "y": 48,
+      "w": 32,
+      "h": 48
+    },
+    "tree_burning_0": {
+      "x": 32,
+      "y": 48,
+      "w": 16,
+      "h": 32
+    },
+    "tree_burning_1": {
+      "x": 48,
+      "y": 48,
+      "w": 16,
+      "h": 32
+    },
+    "tree_burning_2": {
+      "x": 64,
+      "y": 48,
+      "w": 16,
+      "h": 32
+    },
+    "steam_vent_0": {
+      "x": 80,
+      "y": 48,
+      "w": 16,
+      "h": 32
+    },
+    "steam_vent_1": {
+      "x": 96,
+      "y": 48,
+      "w": 16,
+      "h": 32
+    },
+    "steam_vent_2": {
+      "x": 112,
+      "y": 48,
+      "w": 16,
+      "h": 32
+    },
+    "steam_vent_3": {
+      "x": 128,
+      "y": 48,
+      "w": 16,
+      "h": 32
+    },
+    "skull": {
+      "x": 144,
+      "y": 48,
+      "w": 16,
+      "h": 16
+    },
+    "brazier_0": {
+      "x": 160,
+      "y": 48,
+      "w": 16,
+      "h": 32
+    },
+    "brazier_1": {
+      "x": 176,
+      "y": 48,
+      "w": 16,
+      "h": 32
+    },
+    "brazier_2": {
+      "x": 192,
+      "y": 48,
+      "w": 16,
+      "h": 32
+    },
+    "torch_0": {
+      "x": 208,
+      "y": 48,
+      "w": 16,
+      "h": 16
+    },
+    "torch_1": {
+      "x": 224,
+      "y": 48,
+      "w": 16,
+      "h": 16
+    },
+    "torch_2": {
+      "x": 240,
+      "y": 48,
+      "w": 16,
+      "h": 16
+    },
+    "chest": {
+      "x": 0,
+      "y": 96,
+      "w": 16,
+      "h": 16
+    },
+    "volcano": {
+      "x": 16,
+      "y": 96,
+      "w": 48,
+      "h": 48
+    },
+    "fire_slime_0": {
+      "x": 64,
+      "y": 96,
+      "w": 16,
+      "h": 16
+    },
+    "fire_slime_1": {
+      "x": 80,
+      "y": 96,
+      "w": 16,
+      "h": 16
+    },
+    "ember_bat_0": {
+      "x": 96,
+      "y": 96,
+      "w": 16,
+      "h": 16
+    },
+    "ember_bat_1": {
+      "x": 112,
+      "y": 96,
+      "w": 16,
+      "h": 16
+    },
+    "lava_bubble_0": {
+      "x": 128,
+      "y": 96,
+      "w": 16,
+      "h": 16
+    },
+    "lava_bubble_1": {
+      "x": 144,
+      "y": 96,
+      "w": 16,
+      "h": 16
+    },
+    "lava_bubble_2": {
+      "x": 160,
+      "y": 96,
+      "w": 16,
+      "h": 16
+    },
+    "lava_bubble_3": {
+      "x": 176,
+      "y": 96,
+      "w": 16,
+      "h": 16
+    }
+  },
+  "animations": {
+    "lava": [
+      "lava_0",
+      "lava_1",
+      "lava_2",
+      "lava_3"
+    ],
+    "lava_hot": [
+      "lava_hot_0",
+      "lava_hot_1",
+      "lava_hot_2",
+      "lava_hot_3"
+    ],
+    "tree_burning": [
+      "tree_burning_0",
+      "tree_burning_1",
+      "tree_burning_2"
+    ],
+    "steam_vent": [
+      "steam_vent_0",
+      "steam_vent_1",
+      "steam_vent_2",
+      "steam_vent_3"
+    ],
+    "brazier": [
+      "brazier_0",
+      "brazier_1",
+      "brazier_2"
+    ],
+    "torch": [
+      "torch_0",
+      "torch_1",
+      "torch_2"
+    ],
+    "fire_slime": [
+      "fire_slime_0",
+      "fire_slime_1"
+    ],
+    "ember_bat": [
+      "ember_bat_0",
+      "ember_bat_1"
+    ],
+    "lava_bubble": [
+      "lava_bubble_0",
+      "lava_bubble_1",
+      "lava_bubble_2",
+      "lava_bubble_3"
+    ]
+  }
+}
