@@ -3,7 +3,7 @@
 
 #include "inventory.h"
 #include "inventory_list_ui.h"
-#include "player.h"
+#include "Player.h"
 
 #include <godot_cpp/classes/input_event.hpp>
 #include <godot_cpp/classes/node2d.hpp>

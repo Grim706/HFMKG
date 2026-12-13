@@ -12,6 +12,8 @@
 #include "inventory.h"
 #include "inventory_list_ui.h"
 #include "map_controller.h"
+#include "kunai.hpp"
+#include "ninja.hpp"
 
 using namespace godot;
 
@@ -27,6 +29,8 @@ void initialize_gdextension_types(ModuleInitializationLevel p_level)
 	GDREGISTER_CLASS(Inventory);
 	GDREGISTER_CLASS(InventoryListUI);
 	GDREGISTER_CLASS(MapController);
+	GDREGISTER_CLASS(Kunai);
+	GDREGISTER_CLASS(Ninja);
 }
 
 void uninitialize_gdextension_types(ModuleInitializationLevel p_level) {
