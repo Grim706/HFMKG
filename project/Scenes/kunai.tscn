@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://2yhmolj1q46f"]
+
+[ext_resource type="Texture2D" uid="uid://cfllad0cf3ffi" path="res://Assets/miscellaneous/KunaiNinja.png" id="1_2ibcj"]
+[ext_resource type="Script" uid="uid://xtjqn0fw3idt" path="res://Scenes/kunai.gd" id="1_nxfn2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ktxv1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_2ibcj")
+}],
+"loop": 1,
+"name": &"kunai",
+"speed": 5.0
+}]
+
+[node name="kunai" type="CharacterBody2D" unique_id=645266946]
+scale = Vector2(5, 5)
+script = ExtResource("1_nxfn2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=65966410]
+sprite_frames = SubResource("SpriteFrames_ktxv1")
+animation = &"kunai"

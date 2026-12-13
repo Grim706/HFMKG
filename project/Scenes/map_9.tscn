@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bjp4y6hnkejbb" path="res://Assets/tileset/wall8.png" id="4_dc63i"]
 [ext_resource type="Texture2D" uid="uid://cyv7kw45jokgf" path="res://Assets/Autumn Hills/MovingPlatform_8.png" id="5_bvt5o"]
 [ext_resource type="Texture2D" uid="uid://dxb15urbnevf0" path="res://Assets/miscellaneous/16-bit-spike-Sheet.png" id="6_lgpkl"]
-[ext_resource type="Script" path="res://Scenes/ninja.gd" id="7_a0ncp"]
+[ext_resource type="Script" uid="uid://cn2fe7dv53eu2" path="res://Scenes/ninja.gd" id="7_a0ncp"]
 [ext_resource type="Texture2D" uid="uid://d37hk14mkpkbv" path="res://Assets/ninja assets 2/ninja_upper.png" id="8_ya4yu"]
 [ext_resource type="Texture2D" uid="uid://c6i5r0bwg0ia5" path="res://Assets/ninja assets 2/ninja_lower.png" id="9_mt7qw"]
 [ext_resource type="Texture2D" uid="uid://4xi20q6a1o2x" path="res://Assets/ninja assets 2/throw_asset3.png" id="10_8iila"]
