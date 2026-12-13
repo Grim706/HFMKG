@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://2yhmolj1q46f"]
 
 [ext_resource type="Texture2D" uid="uid://cfllad0cf3ffi" path="res://Assets/miscellaneous/KunaiNinja.png" id="1_2ibcj"]
-[ext_resource type="Script" uid="uid://xtjqn0fw3idt" path="res://Scenes/kunai.gd" id="1_nxfn2"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ktxv1"]
 animations = [{
@@ -14,10 +13,19 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="kunai" type="CharacterBody2D" unique_id=645266946]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ktxv1"]
+size = Vector2(11.200002, 3.8000004)
+
+[node name="kunai" type="Kunai" unique_id=882761312]
 scale = Vector2(5, 5)
-script = ExtResource("1_nxfn2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=65966410]
 sprite_frames = SubResource("SpriteFrames_ktxv1")
 animation = &"kunai"
+
+[node name="hitbox" type="Area2D" parent="." unique_id=1810467262]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=1496441197]
+position = Vector2(-2.9999995, -0.49999988)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_ktxv1")

@@ -38,6 +38,10 @@ Run the following command to download godot-cpp:
 env = SConscript("godot-cpp/SConstruct", {"api_version": 4.3, "env": env, "customs": customs})
 
 env.Append(CPPPATH=["src/", "thirdparty/DeSiGNAR-4.0.0/include"])
+env.Append(CXXFLAGS=["-fexceptions"])
+env.Append(CXXFLAGS=["-fexceptions"])
+if "-fno-exceptions" in env.get("CXXFLAGS", []):
+    env["CXXFLAGS"].remove("-fno-exceptions")
 sources = Glob("src/*.cpp")
 
 if env["target"] in ["editor", "template_debug"]:

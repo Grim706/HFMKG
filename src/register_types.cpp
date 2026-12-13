@@ -26,6 +26,7 @@
 #include "MenuPausa.h"
 #include "Cofre.h"
 #include "Coin.h"
+#include "kunai.hpp"
 
 
 using namespace godot;
@@ -56,6 +57,7 @@ void initialize_gdextension_types(ModuleInitializationLevel p_level)
 	GDREGISTER_CLASS(MenuPausa);
 	GDREGISTER_CLASS(Cofre);
 	GDREGISTER_CLASS(Coin);
+	GDREGISTER_CLASS(Kunai);
 
 
 	if (game_state_instance == nullptr) {

@@ -1,60 +1,437 @@
+// Player.cpp
 #include "Player.h"
-#include <godot_cpp/core/class_db.hpp>
-#include <godot_cpp/classes/input.hpp>
-#include <godot_cpp/variant/utility_functions.hpp>
-#include <godot_cpp/classes/sprite_frames.hpp>
-#include <godot_cpp/variant/callable.hpp>
-#include <godot_cpp/classes/area2d.hpp>
-#include <godot_cpp/classes/node.hpp>
+#include "kunai.hpp"
+#include "SetDePrueba.h"
+
+#include <cmath>
+#include <godot_cpp/classes/camera2d.hpp>
 #include <godot_cpp/classes/engine.hpp>
-#include <godot_cpp/classes/texture_progress_bar.hpp>
-#include <godot_cpp/variant/node_path.hpp>
-#include <godot_cpp/variant/typed_array.hpp> 
-#include <godot_cpp/classes/node2d.hpp>
-#include <godot_cpp/classes/node.hpp> 
- #include <godot_cpp/core/object.hpp>
-#include <godot_cpp/variant/typed_array.hpp>
-#include <godot_cpp/classes/scene_tree.hpp>
-#include <godot_cpp/classes/packed_scene.hpp>
+#include <godot_cpp/classes/input.hpp>
 #include <godot_cpp/classes/resource_loader.hpp>
 #include <godot_cpp/classes/scene_tree.hpp>
-#include <godot_cpp/classes/window.hpp>
-#include "GameOverScreen.h"
-#include <godot_cpp/classes/camera2d.hpp>
 #include <godot_cpp/classes/tile_map_layer.hpp>
 #include <godot_cpp/classes/tile_set.hpp>
-#include <godot_cpp/classes/camera2d.hpp>
-#include <godot_cpp/classes/tile_map_layer.hpp>
-#include <godot_cpp/classes/tile_set.hpp>
-#include "SetDePrueba.h"
+#include <godot_cpp/core/math.hpp>
+#include <godot_cpp/variant/typed_array.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
+
 using namespace godot;
 
 void Player::_bind_methods() {
-    ClassDB::bind_method(D_METHOD("damage_player", "damage", "source"), &Player::damage_player);
+    // --- Ninja movement & state bindings ---
+    BIND_ENUM_CONSTANT(MOVE);
+    BIND_ENUM_CONSTANT(CLIMB);
+
+    ClassDB::bind_method(D_METHOD("set_state", "p_state"), &Player::set_state);
+    ClassDB::bind_method(D_METHOD("get_state"), &Player::get_state);
+    ADD_PROPERTY(PropertyInfo(Variant::INT, "state", PROPERTY_HINT_ENUM, "MOVE,CLIMB"), "set_state", "get_state");
+
+    ClassDB::bind_method(D_METHOD("set_max_speed", "p_val"), &Player::set_max_speed);
+    ClassDB::bind_method(D_METHOD("get_max_speed"), &Player::get_max_speed);
+    ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "max_speed"), "set_max_speed", "get_max_speed");
+
+    ClassDB::bind_method(D_METHOD("set_acceleration", "p_val"), &Player::set_acceleration);
+    ClassDB::bind_method(D_METHOD("get_acceleration"), &Player::get_acceleration);
+    ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "acceleration"), "set_acceleration", "get_acceleration");
+
+    ClassDB::bind_method(D_METHOD("set_air_acceleration", "p_val"), &Player::set_air_acceleration);
+    ClassDB::bind_method(D_METHOD("get_air_acceleration"), &Player::get_air_acceleration);
+    ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "air_acceleration"), "set_air_acceleration", "get_air_acceleration");
+
+    ClassDB::bind_method(D_METHOD("set_friction", "p_val"), &Player::set_friction);
+    ClassDB::bind_method(D_METHOD("get_friction"), &Player::get_friction);
+    ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "friction"), "set_friction", "get_friction");
+
+    ClassDB::bind_method(D_METHOD("set_air_friction", "p_val"), &Player::set_air_friction);
+    ClassDB::bind_method(D_METHOD("get_air_friction"), &Player::get_air_friction);
+    ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "air_friction"), "set_air_friction", "get_air_friction");
+
+    ClassDB::bind_method(D_METHOD("set_up_gravity", "p_val"), &Player::set_up_gravity);
+    ClassDB::bind_method(D_METHOD("get_up_gravity"), &Player::get_up_gravity);
+    ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "up_gravity"), "set_up_gravity", "get_up_gravity");
+
+    ClassDB::bind_method(D_METHOD("set_down_gravity", "p_val"), &Player::set_down_gravity);
+    ClassDB::bind_method(D_METHOD("get_down_gravity"), &Player::get_down_gravity);
+    ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "down_gravity"), "set_down_gravity", "get_down_gravity");
+
+    ClassDB::bind_method(D_METHOD("set_jump_amount", "p_val"), &Player::set_jump_amount);
+    ClassDB::bind_method(D_METHOD("get_jump_amount"), &Player::get_jump_amount);
+    ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "jump_amount"), "set_jump_amount", "get_jump_amount");
+
+    // --- Existing Player bindings ---
+    ClassDB::bind_method(D_METHOD("damage_player", "damage", "source"), &Player::damage_player, DEFVAL(nullptr));
     ClassDB::bind_method(D_METHOD("_on_hurtbox_area_entered", "area"), &Player::_on_hurtbox_area_entered);
+    ClassDB::bind_method(D_METHOD("_on_area_2d_body_entered", "body"), &Player::_on_area_2d_body_entered);
+    ClassDB::bind_method(D_METHOD("_on_interact_area_entered", "area"), &Player::_on_interact_area_entered);
+    ClassDB::bind_method(D_METHOD("_on_interact_area_exited", "area"), &Player::_on_interact_area_exited);
 
     ClassDB::bind_method(D_METHOD("set_health", "p_health"), &Player::set_health);
     ClassDB::bind_method(D_METHOD("get_health"), &Player::get_health);
     ADD_PROPERTY(PropertyInfo(Variant::INT, "health"), "set_health", "get_health");
 
-    ClassDB::bind_method(D_METHOD("_on_animation_finished"), &Player::_on_animation_finished);
-    ClassDB::bind_method(D_METHOD("_on_area_2d_body_entered", "body"), &Player::_on_area_2d_body_entered);
-    ClassDB::bind_method(D_METHOD("_on_interact_area_entered", "body"), &Player::_on_interact_area_entered);
-    ClassDB::bind_method(D_METHOD("_on_interact_area_exited", "body"), &Player::_on_interact_area_exited);
-
-
     ClassDB::bind_method(D_METHOD("set_health_bar_path", "p_path"), &Player::set_health_bar_path);
     ClassDB::bind_method(D_METHOD("get_health_bar_path"), &Player::get_health_bar_path);
+    ADD_PROPERTY(PropertyInfo(Variant::NODE_PATH, "health_bar_path"), "set_health_bar_path", "get_health_bar_path");
+
     ClassDB::bind_method(D_METHOD("set_proyectil_scene_path", "p_path"), &Player::set_proyectil_scene_path);
     ClassDB::bind_method(D_METHOD("get_proyectil_scene_path"), &Player::get_proyectil_scene_path);
-
-    ClassDB::bind_method(D_METHOD("HitPlayer"), &Player::HitPlayer);
-      ClassDB::bind_method(D_METHOD("HitLava"), &Player::HitLava);
-    ADD_PROPERTY(PropertyInfo(Variant::NODE_PATH, "health_bar_path"), "set_health_bar_path", "get_health_bar_path");
     ADD_PROPERTY(PropertyInfo(Variant::NODE_PATH, "proyectil_scene_path"), "set_proyectil_scene_path", "get_proyectil_scene_path");
+
+    ClassDB::bind_method(D_METHOD("HitPlayer", "source"), &Player::HitPlayer, DEFVAL(nullptr));
+    ClassDB::bind_method(D_METHOD("HitLava", "impulso_y"), &Player::HitLava, DEFVAL(-300.0));
+    ClassDB::bind_method(D_METHOD("add_score", "amount"), &Player::add_score);
+    ClassDB::bind_method(D_METHOD("get_score"), &Player::get_score);
+
+    ClassDB::bind_method(D_METHOD("set_attack_damage", "p_damage"), &Player::set_attack_damage);
+    ClassDB::bind_method(D_METHOD("get_attack_damage"), &Player::get_attack_damage);
+    ADD_PROPERTY(PropertyInfo(Variant::INT, "attack_damage"), "set_attack_damage", "get_attack_damage");
 }
 
-Player::Player() {}
+void Player::_ready() {
+    if (Engine::get_singleton()->is_editor_hint()) {
+        return;
+    }
+
+    // --- Ninja scene nodes & kunai ---
+    if (!proyectil_scene_path.is_empty()) {
+        kunai_scene = ResourceLoader::get_singleton()->load(String(proyectil_scene_path));
+    }
+
+    animation_player_upper = get_node<AnimationPlayer>(NodePath("AnimationPlayer upper"));
+    animation_player_lower = get_node<AnimationPlayer>(NodePath("AnimationPlayer lower"));
+    anchor = get_node<Node2D>(NodePath("anchor"));
+    ray_cast_upper = get_node<RayCast2D>(NodePath("anchor/RayCastUpper"));
+    ray_cast_lower = get_node<RayCast2D>(NodePath("anchor/RayCastLower"));
+
+    if (animation_player_lower != nullptr && animation_player_upper != nullptr) {
+        animation_player_lower->connect("current_animation_changed", callable_mp(this, &Player::_on_lower_animation_changed));
+        animation_player_upper->connect("animation_finished", callable_mp(this, &Player::_on_upper_animation_finished));
+    }
+
+    // --- Player combat, hurtbox, interaction & camera setup ---
+    area_2d = get_node<Area2D>(NodePath("Area2D"));
+    if (area_2d == nullptr && anchor != nullptr) {
+        area_2d = anchor->get_node<Area2D>(NodePath("Area2D"));
+    }
+
+    if (area_2d != nullptr) {
+        attack_area_base_x = std::abs(area_2d->get_position().x);
+        area_collision = area_2d->get_node<CollisionShape2D>(NodePath("CollisionShape2D"));
+        if (area_collision != nullptr) {
+            area_collision->set_disabled(true);
+        }
+        Callable cb(this, "_on_area_2d_body_entered");
+        if (!area_2d->is_connected("body_entered", cb)) {
+            area_2d->connect("body_entered", cb);
+        }
+    }
+
+    actualizar_barra_vida();
+
+    hurtbox = get_node<Area2D>(NodePath("anchor/Hurtbox"));
+    if (hurtbox != nullptr) {
+        Callable cb(this, "_on_hurtbox_area_entered");
+        if (!hurtbox->is_connected("area_entered", cb)) {
+            hurtbox->connect("area_entered", cb);
+        }
+    }
+
+    interact_area = get_node<Area2D>(NodePath("anchor/InteractArea"));
+    if (interact_area != nullptr) {
+        Callable entered_cb(this, "_on_interact_area_entered");
+        if (!interact_area->is_connected("area_entered", entered_cb)) {
+            interact_area->connect("area_entered", entered_cb);
+        }
+        Callable exited_cb(this, "_on_interact_area_exited");
+        if (!interact_area->is_connected("area_exited", exited_cb)) {
+            interact_area->connect("area_exited", exited_cb);
+        }
+    }
+
+    AjustarCamara();
+}
+
+void Player::_on_lower_animation_changed(const String &animation_name) {
+    if (animation_player_upper == nullptr) {
+        return;
+    }
+    String current = animation_player_upper->get_current_animation();
+    if (current == "attack" || current == "throw" || current == "Hit" || current == "Dead") {
+        return;
+    }
+    if (animation_player_upper->has_animation(animation_name)) {
+        animation_player_upper->play(animation_name);
+    }
+}
+
+void Player::_on_upper_animation_finished(const String &animation_name) {
+    if (animation_name == "attack") {
+        atackar = false;
+        if (area_collision != nullptr) {
+            area_collision->set_deferred("disabled", true);
+        }
+    } else if (animation_name == "Hit") {
+        hitPlayer = false;
+        set_velocity(Vector2(0, 0));
+    } else if (animation_name != "throw") {
+        return;
+    }
+
+    if (animation_player_upper != nullptr && animation_player_lower != nullptr) {
+        String lower_anim = animation_player_lower->get_current_animation();
+        if (animation_player_upper->has_animation(lower_anim)) {
+            animation_player_upper->play(lower_anim);
+            animation_player_upper->seek(animation_player_lower->get_current_animation_position());
+        }
+    }
+}
+
+void Player::_physics_process(double delta) {
+    if (Engine::get_singleton()->is_editor_hint()) {
+        return;
+    }
+
+    if (is_dead) {
+        return;
+    }
+
+    Input *input = Input::get_singleton();
+
+    if (input->is_action_just_pressed("interact")) {
+        if (current_interactable != nullptr && current_interactable->has_method("interact")) {
+            current_interactable->call("interact");
+        } else {
+            UtilityFunctions::print("No hay objeto interactuable cerca.", current_interactable);
+        }
+    }
+
+    if (hitPlayer) {
+        apply_gravity(delta);
+        move_and_slide();
+        if (is_on_floor() && get_velocity().y >= 0.0) {
+            hitPlayer = false;
+        }
+        return;
+    }
+
+    Vector2 vel = get_velocity();
+
+    switch (state) {
+        case MOVE: {
+            coyote_time -= delta;
+
+            double x_input = input->get_axis("move_left", "move_right");
+
+            apply_gravity(delta);
+            vel = get_velocity();
+
+            if (input->is_action_just_pressed("jump") && (is_on_floor() || coyote_time > 0.0)) {
+                jump();
+                vel = get_velocity();
+            }
+
+            if (input->is_action_just_pressed("attack")) {
+                atackar = true;
+                if (area_collision != nullptr) {
+                    area_collision->set_deferred("disabled", false);
+                }
+                if (animation_player_upper != nullptr) {
+                    animation_player_upper->play("attack");
+                }
+                if (area_2d != nullptr) {
+                    TypedArray<Node2D> overlapping = area_2d->get_overlapping_bodies();
+                    for (int i = 0; i < overlapping.size(); i++) {
+                        Node *body = Object::cast_to<Node>(overlapping[i]);
+                        if (body != nullptr) {
+                            evaluar_cuerpo_golpe(body);
+                        }
+                    }
+                }
+            }
+
+            if (input->is_action_just_pressed("throw")) {
+                if (animation_player_upper != nullptr) {
+                    animation_player_upper->play("throw");
+                }
+                lanzar_proyectil();
+            }
+
+            if (x_input == 0.0) {
+                apply_friction(delta);
+                if (animation_player_lower != nullptr) {
+                    animation_player_lower->play("stand");
+                }
+            } else {
+                accelerate_horizontal(x_input, delta);
+                if (anchor != nullptr) {
+                    Vector2 s = anchor->get_scale();
+                    s.x = -Math::sign(x_input) * std::abs(s.y);
+                    s.y = std::abs(s.y);
+                    anchor->set_scale(s);
+
+                    if (area_2d != nullptr && area_2d->get_parent() == this && attack_area_base_x > 0.0) {
+                        Vector2 p = area_2d->get_position();
+                        p.x = (x_input < 0.0) ? -attack_area_base_x : attack_area_base_x;
+                        area_2d->set_position(p);
+                    }
+                }
+                if (animation_player_lower != nullptr) {
+                    animation_player_lower->play("run");
+                }
+            }
+
+            if (!is_on_floor() && animation_player_lower != nullptr) {
+                animation_player_lower->play("jump");
+            }
+
+            bool was_on_floor = is_on_floor();
+            move_and_slide();
+            vel = get_velocity();
+
+            if (was_on_floor && !is_on_floor() && vel.y >= 0.0) {
+                coyote_time = 0.05;
+            }
+
+            if (should_climb()) {
+                if (animation_player_upper != nullptr) {
+                    animation_player_upper->play("hang");
+                }
+                state = CLIMB;
+            }
+            break;
+        }
+
+        case CLIMB: {
+            Vector2 wall_normal = get_wall_normal();
+
+            double y_axis = input->get_axis("move_up", "move_down");
+            double x_axis = input->get_axis("move_left", "move_right");
+
+            vel.x = 0.0;
+            vel.y = y_axis * max_speed * 0.8;
+            set_velocity(vel);
+
+            move_and_slide();
+
+            if (animation_player_lower != nullptr) {
+                if (y_axis != 0.0) {
+                    animation_player_lower->play("climb");
+                } else {
+                    animation_player_lower->play("hang");
+                }
+            }
+
+            bool request_detach = (Math::sign(x_axis) == wall_normal.x);
+            bool request_wall_jump = (
+                (request_detach || input->is_action_just_pressed("jump"))
+                && !input->is_action_pressed("move_down")
+            );
+
+            if (request_wall_jump) {
+                vel = get_velocity();
+                vel.x = wall_normal.x * max_speed;
+                set_velocity(vel);
+
+                if (anchor != nullptr) {
+                    Vector2 s = anchor->get_scale();
+                    s.x = -Math::sign(vel.x) * std::abs(s.y);
+                    s.y = std::abs(s.y);
+                    anchor->set_scale(s);
+                }
+
+                jump();
+                state = MOVE;
+            }
+
+            if (!should_climb() || request_detach) {
+                if (input->is_action_pressed("move_up")) {
+                    jump();
+                }
+                state = MOVE;
+            }
+            break;
+        }
+    }
+}
+
+void Player::set_proyectil_scene_path(const NodePath &p_path) {
+    proyectil_scene_path = p_path;
+    if (Engine::get_singleton() != nullptr && !Engine::get_singleton()->is_editor_hint() &&
+        !proyectil_scene_path.is_empty()) {
+        kunai_scene = ResourceLoader::get_singleton()->load(String(proyectil_scene_path));
+    }
+}
+
+NodePath Player::get_proyectil_scene_path() const {
+    return proyectil_scene_path;
+}
+
+void Player::lanzar_proyectil() {
+    UtilityFunctions::print("lanzar_proyectil() -> path: ", proyectil_scene_path, " valid: ", kunai_scene.is_valid());
+    if (!kunai_scene.is_valid() || anchor == nullptr) {
+        return;
+    }
+
+    Node *instance = kunai_scene->instantiate();
+    Kunai *k = Object::cast_to<Kunai>(instance);
+    if (k != nullptr) {
+        k->set_global_position(anchor->get_global_position());
+        double dir = (anchor->get_global_transform().columns[0].x < 0.0) ? 1.0 : -1.0;
+        //k->set_vel(-anchor->get_scale().x);
+        k->set_vel(dir);
+        if (get_parent() != nullptr) {
+            get_parent()->add_child(k);
+        } else {
+            add_child(k);
+        }
+    }
+}
+
+// --- Physics helpers ---
+
+void Player::jump() {
+    Vector2 vel = get_velocity();
+    vel.y = -jump_amount;
+    set_velocity(vel);
+}
+
+void Player::accelerate_horizontal(double horizontal_direction, double delta) {
+    double accel_amount = is_on_floor() ? acceleration : air_acceleration;
+    Vector2 vel = get_velocity();
+    vel.x = Math::move_toward(static_cast<double>(vel.x), max_speed * horizontal_direction, accel_amount * delta);
+    set_velocity(vel);
+}
+
+void Player::apply_friction(double delta) {
+    double fric_amount = is_on_floor() ? friction : air_friction;
+    Vector2 vel = get_velocity();
+    vel.x = Math::move_toward(static_cast<double>(vel.x), 0.0, fric_amount * delta);
+    set_velocity(vel);
+}
+
+void Player::apply_gravity(double delta) {
+    if (!is_on_floor()) {
+        Vector2 vel = get_velocity();
+        if (vel.y <= 0.0) {
+            vel.y += up_gravity * delta;
+        } else {
+            vel.y += down_gravity * delta;
+        }
+        set_velocity(vel);
+    }
+}
+
+bool Player::should_climb() const {
+    if (ray_cast_upper == nullptr || ray_cast_lower == nullptr) {
+        return false;
+    }
+    return ray_cast_upper->is_colliding()
+        && ray_cast_lower->is_colliding()
+        && !is_on_floor();
+}
+
+// --- Health, Combat, UI & World Logic ---
+
 void Player::set_health(int p_health) {
     health = p_health;
     if (health < 0) {
@@ -90,90 +467,8 @@ void Player::actualizar_barra_vida() {
         health_bar->set_value(static_cast<double>(health));
     }
 }
-Player::~Player() {}
 
-
-
-void Player::_ready() {
-    if (Engine::get_singleton()->is_editor_hint()) {
-        return;
-    }
-
-    proyectil_scene = ResourceLoader::get_singleton()->load(String(proyectil_scene_path));
-    if (!proyectil_scene.is_valid()) {
-      //  UtilityFunctions::push_error("Player: no se pudo cargar la escena del proyectil: ", proyectil_scene_path);
-    }
-
-    area_collision = get_node<CollisionShape2D>(NodePath("Area2D/CollisionShape2D"));
-    
-    area_2d = get_node<Area2D>(NodePath("Area2D"));
-    if (area_2d != nullptr) {
-        Callable cb(this, "_on_area_2d_body_entered");
-        if (!area_2d->is_connected("body_entered", cb)) {
-            area_2d->connect("body_entered", cb);
-        }
-    }
-    actualizar_barra_vida();
-    hurtbox = get_node<Area2D>(NodePath("Hurtbox"));
-    if (hurtbox != nullptr) {
-        Callable cb(this, "_on_hurtbox_area_entered");
-        if (!hurtbox->is_connected("area_entered", cb)) {
-            hurtbox->connect("area_entered", cb);
-        }
-    }
-    anim_sprite = get_node<AnimatedSprite2D>(NodePath("AnimatedSprite2D"));
-    if (anim_sprite != nullptr) {
-    Callable cb(this, "_on_animation_finished");
-    if (!anim_sprite->is_connected("animation_finished", cb)) {
-        anim_sprite->connect("animation_finished", cb);
-    }
-    }
-    interact_area = get_node<Area2D>(NodePath("InteractArea"));
-    if (interact_area != nullptr) {
-        Callable entered_cb(this, "_on_interact_area_entered");
-        if (!interact_area->is_connected("area_entered", entered_cb)) {
-            interact_area->connect("area_entered", entered_cb);
-        }
-
-        Callable exited_cb(this, "_on_interact_area_exited");
-        if (!interact_area->is_connected("area_exited", exited_cb)) {
-            interact_area->connect("area_exited", exited_cb);
-        }
-    } else {
-        UtilityFunctions::push_warning("Player: no se encontro el nodo InteractArea");
-    }
-    Player::AjustarCamara();
-    /*
-    // Busca un nodo hijo llamado "AnimatedSprite2D" (cambia el nombre si el tuyo se llama distinto)
-    animated_sprite = get_node<AnimatedSprite2D>("AnimatedSprite2D");
-    if (animated_sprite) {
-        //UtilityFunctions::print("¡EXITO: Nodo AnimatedSprite2D encontrado!");
-
-        // 2. Comprobar si tiene asignado el recurso de SpriteFrames
-        Ref<SpriteFrames> frames = animated_sprite->get_sprite_frames();
-        if (frames.is_valid()) {
-            ////UtilityFunctions::print("¡EXITO: El recurso SpriteFrames esta cargado!");
-
-            // 3. Comprobar si existen las animaciones que intentas reproducir
-            if (frames->has_animation("Idle")) {
-                ////UtilityFunctions::print("-> Animacion 'Idle' encontrada.");
-            } else {
-                ////UtilityFunctions::print("-> ADVERTENCIA: La animacion 'Idle' NO existe en el SpriteFrames.");
-            }
-
-            if (frames->has_animation("jump")) {
-                ////UtilityFunctions::print("-> Animacion 'jump' encontrada.");
-            } else {
-                ////UtilityFunctions::print("-> ADVERTENCIA: La animacion 'jump' NO existe en el SpriteFrames.");
-            }
-        } else {
-            ////UtilityFunctions::print("-> ERROR: El AnimatedSprite2D no tiene un SpriteFrames asignado en el inspector de Godot.");
-        }
-    } else {
-        ////UtilityFunctions::print("-> ERROR: No se encontro el nodo AnimatedSprite2D en la escena.");
-    }*/
-}
-void Player:: damage_player(int damage, Node2D *source) {
+void Player::damage_player(int damage, Node2D *source) {
     if (is_dead) {
         return;
     }
@@ -187,225 +482,123 @@ void Player:: damage_player(int damage, Node2D *source) {
         Game_Over();
         return;
     }
+
     atackar = false;
-    area_collision->set_deferred("disabled", true);
-  //  HitPlayer(source);
+    if (area_collision != nullptr) {
+        area_collision->set_deferred("disabled", true);
+    }
     actualizar_barra_vida();
-    ////UtilityFunctions::print("Vida del jugador: ", health);
 }
+
 void Player::_on_hurtbox_area_entered(Area2D *area) {
     if (area == nullptr) {
         return;
     }
-      ////UtilityFunctions::print("entro", health);
+
     Node *parent = area->get_parent();
     if (parent != nullptr && parent->is_in_group("enemy")) {
-         //UtilityFunctions::print("es enemigo", health);
-        //UtilityFunctions::print("Nombre del padre: ", parent->get_name());
         Variant dmg_var = parent->get("damage");
         int dmg = (dmg_var.get_type() != Variant::NIL) ? int(dmg_var) : 10;
-       Node2D *source_2d = Object::cast_to<Node2D>(parent);
-       damage_player(dmg, source_2d);
+        Node2D *source_2d = Object::cast_to<Node2D>(parent);
+        damage_player(dmg, source_2d);
     }
 }
-void Player::_physics_process(double delta) {
-    if (Engine::get_singleton()->is_editor_hint()) {
+
+void Player::HitPlayer(Node2D *source) {
+    if (health <= 0) {
+        if (animation_player_upper != nullptr && animation_player_upper->has_animation("Dead")) {
+            animation_player_upper->play("Dead");
+        }
         return;
     }
 
-    if (is_dead) {
-        return;
-    }
+    hitPlayer = true;
+    state = MOVE;
 
-    Input *input = Input::get_singleton();
-    Vector2 velocity = get_velocity();
+    double knockback_x = 50.0;
+    double knockback_y = -200.0;
+    double dir_x = 0.0;
 
-    // Gravedad
-    if (!is_on_floor()) {
-        velocity += get_gravity() * delta;
-    }
-    if (hitPlayer) {
-    // Mantiene el empuje horizontal del golpe y solo aplica gravedad/salto vertical
-    set_velocity(velocity);
-    move_and_slide();
-    return;
-    }
-    if (lanzando_kunai) {
-        tiempo_lanzamiento += delta;
-        if (!kunai_lanzado && tiempo_lanzamiento >= 0.25) {
-            lanzar_proyectil();
-            kunai_lanzado = true;
+    if (source != nullptr) {
+        Variant dir_var = source->get("direccion");
+        if (dir_var.get_type() == Variant::VECTOR2) {
+            Vector2 d = dir_var;
+            if (std::abs(d.x) > 0.001) {
+                dir_x = (d.x > 0.0) ? 1.0 : -1.0;
+            }
         }
 
-        velocity.x = 0.0;
-        set_velocity(velocity);
-        move_and_slide();
-        return;
-    }
-   if (!atackar) {
-       if (input->is_action_just_pressed("lanzar_kunai")) {
-           lanzando_kunai = true;
-           kunai_lanzado = false;
-           tiempo_lanzamiento = 0.0;
-           velocity.x = 0.0;
-           if (anim_sprite != nullptr) {
-               anim_sprite->play("throw");
-               //UtilityFunctions::print("Animacion throw iniciada");
-           }
-           set_velocity(velocity);
-           move_and_slide();
-           return;
-       }
-
-        // Salto
-        if (input->is_action_just_pressed("ui_accept") && is_on_floor()) {
-            velocity.y = jump_velocity;
-        }
-
-        // Movimiento horizontal
-      double direction = input->get_axis("ui_left", "ui_right");
-    if (direction != 0.0) {
-    velocity.x = direction * speed;
-
-    bool mirando_izquierda = (direction < 0.0);
-    if (anim_sprite != nullptr) {
-        anim_sprite->set_flip_h(mirando_izquierda);
-    }
-
-    /* if (collision_shape != nullptr) {
-        Vector2 p = collision_shape->get_position();
-        p.x = mirando_izquierda ? -21.54 : 20;
-        collision_shape->set_position(p);
-    }*/
-   
-
-    if (area_2d != nullptr) {
-        Vector2 p = area_2d->get_position();
-        p.x = mirando_izquierda ? -40.56 : 0.0;
-        area_2d->set_position(p);
-    }
-} else {
-    velocity.x = 0.0;
-}
-
-        // Iniciar ataque
-     if (input->is_action_just_pressed("atack") && !hitPlayer) {
-    atackar = true;
-    if (area_collision != nullptr) {
-        area_collision->set_deferred("disabled", false);
-    }
-    velocity.x = 0.0;
-    if (anim_sprite != nullptr) {
-        anim_sprite->play("Atack");
-    }
-  if (area_2d != nullptr) {
-    TypedArray<Node2D> overlapping = area_2d->get_overlapping_bodies();
-    for (int i = 0; i < overlapping.size(); i++) {
-        Node *body = Object::cast_to<Node>(overlapping[i]);
-        if (body != nullptr) {
-            evaluar_cuerpo_golpe(body);
-        }
-    }
-}
-}
-    } else {
-        velocity.x = 0.0;
-    }
-    if(input->is_action_just_pressed("interact")) {
-        if (current_interactable != nullptr && current_interactable->has_method("interact")) {
-            current_interactable->call("interact");
-        }else {
-            UtilityFunctions::print("No hay objeto interactuable cerca.", current_interactable);
-        }
-    }
-
-    set_velocity(velocity);
-    move_and_slide();
-   
-    /*
-if (animated_sprite) {
-        if (!is_on_floor() && get_velocity().y < 0) {
-            animated_sprite->play("jump"); // Reproduce la animación de salto
-        } 
-        else if (direction != 0) {
-            animated_sprite->play("walk"); // Reproduce la animación de caminar
-            animated_sprite->set_flip_h(direction < 0); // Voltea el sprite según la dirección
-        } 
-        else {
-            animated_sprite->play("Idle"); // Reproduce la animación por defecto
-        }
-    }*/
-
-    if (anim_sprite != nullptr && !hitPlayer && !atackar) {
-        StringName current_anim = anim_sprite->get_animation();
-        bool esta_en_anim_puntual = (current_anim == StringName("Atack") || current_anim == StringName("Hit"));
-
-        if (!esta_en_anim_puntual) {
-           if (!is_on_floor()) {
-                // Prioridad en el aire: salto (cambia "jump" por el nombre exacto en tu SpriteFrames)
-                if (current_anim != StringName("jump")) {
-                    anim_sprite->play("jump");
-                }
-            } else if (std::abs(velocity.x) > 1.0) {
-                if (current_anim != StringName("walk")) {
-                    anim_sprite->play("walk");
-                }
-            } else {
-                if (current_anim != StringName("Idle")) {
-                    anim_sprite->play("Idle");
+        if (dir_x == 0.0) {
+            Variant vel_var = source->get("velocity");
+            if (vel_var.get_type() == Variant::VECTOR2) {
+                Vector2 v = vel_var;
+                if (std::abs(v.x) > 1.0) {
+                    dir_x = (v.x > 0.0) ? 1.0 : -1.0;
                 }
             }
         }
+
+        if (dir_x == 0.0) {
+            double diff_x = get_global_position().x - source->get_global_position().x;
+            if (std::abs(diff_x) > 0.5) {
+                dir_x = (diff_x > 0.0) ? 1.0 : -1.0;
+            }
+        }
+    }
+
+    if (dir_x == 0.0 && anchor != nullptr) {
+        //dir_x = (anchor->get_scale().x < 0.0) ? 1.0 : -1.0;
+        dir_x = (anchor->get_global_transform().columns[0].x < 0.0) ? 1.0 : -1.0;
+    }
+
+    set_velocity(Vector2(dir_x * knockback_x, knockback_y));
+
+    if (animation_player_upper != nullptr && animation_player_upper->has_animation("Hit")) {
+        animation_player_upper->play("Hit");
     }
 }
 
-void Player::set_proyectil_scene_path(const NodePath &p_path) {
-    proyectil_scene_path = p_path;
-    if (Engine::get_singleton() != nullptr && !Engine::get_singleton()->is_editor_hint() &&
-        !proyectil_scene_path.is_empty()) {
-        proyectil_scene = ResourceLoader::get_singleton()->load(String(proyectil_scene_path));
-    }
-}
-
-NodePath Player::get_proyectil_scene_path() const {
-    return proyectil_scene_path;
-}
-
-void Player::lanzar_proyectil() {
-    if (!proyectil_scene.is_valid()) {
-        UtilityFunctions::push_error("Player: la escena del proyectil no esta cargada");
+void Player::HitLava(double impulso_y) {
+    if (health <= 0) {
         return;
     }
 
-    Node *instancia = proyectil_scene->instantiate();
-    Node2D *proyectil = Object::cast_to<Node2D>(instancia);
-    if (proyectil == nullptr) {
-        UtilityFunctions::push_error("Player: la escena del proyectil debe tener un nodo raiz Node2D");
+    hitPlayer = true;
+    state = MOVE;
+
+    Vector2 vel_actual = get_velocity();
+    set_velocity(Vector2(vel_actual.x, impulso_y));
+
+    if (animation_player_upper != nullptr && animation_player_upper->has_animation("Hit")) {
+        animation_player_upper->play("Hit");
+    }
+}
+
+void Player::_on_area_2d_body_entered(Node *body) {
+    evaluar_cuerpo_golpe(body);
+}
+
+void Player::evaluar_cuerpo_golpe(Node *body) {
+    if (body == nullptr) {
         return;
     }
 
-    const double direccion_x = anim_sprite != nullptr && anim_sprite->is_flipped_h() ? -1.0 : 1.0;
-    const Vector2 direccion(direccion_x, 0.0);
-    proyectil->set("direccion", direccion);
-    proyectil->set("es_del_jugador", true);
-    proyectil->set("source", this);
-
-    Vector2 scale = proyectil->get_scale();
-    scale.x = std::abs(scale.x) * (direccion_x < 0.0 ? -1.0 : 1.0);
-    proyectil->set_scale(scale);
-
-    Node *parent = get_parent();
-    if (parent != nullptr) {
-        parent->add_child(proyectil);
-    } else {
-        add_child(proyectil);
+    if (body->is_in_group("enemy") || body->is_in_group("bandido")) {
+        if (body->has_method("damage_enemy")) {
+            body->call("damage_enemy", attack_damage, this);
+        }
     }
-
-    proyectil->set_global_position(get_global_position() + Vector2(direccion_x * 30.0, -5.0));
 }
 
-void Player::AjustarCamara()
-{
+void Player::add_score(int amount) {
+    Node *n = (get_tree() != nullptr) ? get_tree()->get_current_scene() : nullptr;
+    SetDePrueba *state_node = Object::cast_to<SetDePrueba>(n);
+    if (state_node != nullptr) {
+        state_node->add_score(amount);
+    }
+}
+
+void Player::AjustarCamara() {
     Camera2D *cam = get_node<Camera2D>(NodePath("Camera2D"));
     if (cam != nullptr && get_tree() != nullptr && get_tree()->get_current_scene() != nullptr) {
         TileMapLayer *tilemap = Object::cast_to<TileMapLayer>(
@@ -428,173 +621,44 @@ void Player::AjustarCamara()
             cam->set_limit(SIDE_BOTTOM, static_cast<int32_t>(global_bottom_right.y));
         }
     }
-
-
-}
-bool Player::_on_animation_finished() {
-   
-    if (anim_sprite != nullptr && anim_sprite->get_animation() == StringName("throw")) {
-        lanzando_kunai = false;
-        kunai_lanzado = false;
-        tiempo_lanzamiento = 0.0;
-        anim_sprite->play("Idle");
-        return true;
-    }
-    if (anim_sprite != nullptr && (anim_sprite->get_animation() == StringName("Atack"))) {
-         anim_sprite->play("Idle");
-         area_collision->set_deferred("disabled", true);
-         atackar = false;
-        return true;
-    }
-    if(anim_sprite !=nullptr && (anim_sprite->get_animation() == StringName("Hit"))){
-        anim_sprite->play("Idle");
-        hitPlayer = false;
-        velocity = Vector2(0, 0);
-        return true;
-    }
-    return false;
-}
-void Player::HitPlayer(Node2D *source) {
-    if (health <= 0) {
-        anim_sprite->play("Dead");
-        return;
-    }
-    hitPlayer = true;
-
-    double knockback_x = 50.0; // Ajusta la fuerza horizontal según se sienta mejor
-    double knockback_y = -200.0;
-    double dir_x = 0.0;
-
-    if (source != nullptr) {
-        Variant dir_var = source->get("direccion");
-        if (dir_var.get_type() == Variant::VECTOR2) {
-            Vector2 d = dir_var;
-            if (std::abs(d.x) > 0.001) {
-                dir_x = (d.x > 0.0) ? 1.0 : -1.0;
-            }
-        }
-
-        // 2. Respaldo por velocidad si el nodo origen usa "velocity"
-        if (dir_x == 0.0) {
-            Variant vel_var = source->get("velocity");
-            if (vel_var.get_type() == Variant::VECTOR2) {
-                Vector2 v = vel_var;
-                if (std::abs(v.x) > 1.0) {
-                    dir_x = (v.x > 0.0) ? 1.0 : -1.0;
-                }
-            }
-        }
-
-        // 3. Respaldo por posición relativa: empuja alejándose del origen del golpe
-        if (dir_x == 0.0) {
-            double diff_x = get_global_position().x - source->get_global_position().x;
-            if (std::abs(diff_x) > 0.5) {
-                dir_x = (diff_x > 0.0) ? 1.0 : -1.0;
-            }
-        }
-    }
-
-    // 4. Último respaldo si no hay source o ambos están en el mismo X
-    if (dir_x == 0.0 && anim_sprite != nullptr) {
-        if (source == nullptr) {
-            //UtilityFunctions::print("no colo: ", health);
-        }
-        dir_x = anim_sprite->is_flipped_h() ? 1.0 : -1.0;
-    }
-
-    set_velocity(Vector2(dir_x * knockback_x, knockback_y));
-
-    if (anim_sprite != nullptr) {
-        anim_sprite->play("Hit");
-    }
-}
-void Player::HitLava(double impulso_y) {
-    if (health <= 0) {
-        return;
-    }
-
-    hitPlayer = true;
-
-    Vector2 vel_actual = get_velocity();
-    set_velocity(Vector2(vel_actual.x, impulso_y));
-
-    if (anim_sprite != nullptr) {
-        anim_sprite->play("Hit");
-    }
-}
-// En Player.cpp
-void Player::_on_area_2d_body_entered(Node *body) {
-    evaluar_cuerpo_golpe(body);
 }
 
-void Player::evaluar_cuerpo_golpe(Node *body) {
- if (body == nullptr) {
-        return;
-    }
-
-    //UtilityFunctions::print("Player Area2D toco a: ", body->get_name(), " | en grupo enemy: ", body->is_in_group("enemy"));
-
-    if (body->is_in_group("enemy")|| body->is_in_group("bandido")) {
-        if (body->has_method("damage_enemy")) {
-            body->call("damage_enemy", 20, this);
-        } else {
-            //UtilityFunctions::print("AVISO: el enemigo no tiene el metodo damage_enemy enlazado");
-        }
-    }
-}
-void Player::add_score(int amount) {
-   // score += amount;
-    Node *n = (get_tree() != nullptr) ? get_tree()->get_current_scene() : nullptr;;
-    SetDePrueba *state = Object::cast_to<SetDePrueba>(n);
-    if (state != nullptr) {
-        state->add_score(amount);
-    }else {
-        //UtilityFunctions::print("Player: no se encontro el nodo SetDePrueba en la escena actual");
-    }
-}
 void Player::Game_Over() {
-    // Deshabilita el área de colisión para que no pueda recibir más daño
     if (area_collision != nullptr) {
         area_collision->set_deferred("disabled", true);
     }
     is_dead = true;
     set_velocity(Vector2(0, 0));
-    if (anim_sprite != nullptr) {
-        anim_sprite->play("Dead");
+
+    if (animation_player_upper != nullptr && animation_player_upper->has_animation("Dead")) {
+        animation_player_upper->play("Dead");
     }
-    
-    // Cambia la escena a la pantalla de Game Over
-    // En Player.cpp justo antes de ir a game_over:
-   //int current_score = score;
 
-if (get_tree() != nullptr && get_tree()->get_current_scene() != nullptr) {
+    if (get_tree() != nullptr && get_tree()->get_current_scene() != nullptr) {
+        SceneTree *tree = get_tree();
+        int final_score = score;
+        Node *current_scene = tree->get_current_scene();
 
-    SceneTree *tree = get_tree();
-    int final_score = score;
-    Node *current_scene = tree->get_current_scene();
-
-// 1. Obtener el score desde SetDePrueba mientras aún existe
-    if (current_scene != nullptr) {
-        SetDePrueba *nivel = Object::cast_to<SetDePrueba>(current_scene);
-        if (nivel == nullptr) {
-            nivel = Object::cast_to<SetDePrueba>(current_scene->find_child("SetDePrueba", true, false));
+        if (current_scene != nullptr) {
+            SetDePrueba *nivel = Object::cast_to<SetDePrueba>(current_scene);
+            if (nivel == nullptr) {
+                nivel = Object::cast_to<SetDePrueba>(current_scene->find_child("SetDePrueba", true, false));
+            }
+            if (nivel != nullptr && nivel->has_method("get_score")) {
+                final_score = int(nivel->call("get_score"));
+            }
         }
-        if (nivel != nullptr && nivel->has_method("get_score")) {
-            final_score = int(nivel->call("get_score"));
-        }
-    }
 
-    Node *transition = get_node_or_null("/root/SceneTransitionGlobal");
-    if (transition != nullptr) {
-        transition->set("pending_score", final_score);
-        transition->call("fade_to_scene", "res://Scenes/game_over.tscn", 1.33, 0.25);
-        return;
-    }else {
-        UtilityFunctions::push_error("Player: no se encontro el nodo SceneTransition en la escena actual");
-    }
+        Node *transition = get_node_or_null("/root/SceneTransitionGlobal");
+        if (transition != nullptr) {
+            transition->set("pending_score", final_score);
+            transition->call("fade_to_scene", "res://Scenes/game_over.tscn", 1.33, 0.25);
+        } else {
+            UtilityFunctions::push_error("Player: no se encontro el nodo SceneTransitionGlobal en la escena actual");
+        }
     }
 }
-// Ejemplo en Player.cpp usando un Area2D llamado "InteractArea"
+
 void Player::_on_interact_area_entered(Area2D *p_area) {
     if (p_area != nullptr) {
         UtilityFunctions::print("Entro area: ", p_area->get_name(), " padre: ", p_area->get_parent()->get_name());
@@ -608,12 +672,25 @@ void Player::_on_interact_area_exited(Area2D *p_area) {
     }
 }
 
-void Player::_unhandled_input(const Ref<InputEvent> &p_event) {
-    /*
-    if (p_event.is_valid() && p_event->is_action_pressed("interact")) {
-        if (current_interactable != nullptr && current_interactable->has_method("interact")) {
-            current_interactable->call("interact");
-        }
-    }*/
-}
+// --- Ninja Getters & Setters ---
 
+void Player::set_state(State p_state) { state = p_state; }
+Player::State Player::get_state() const { return state; }
+void Player::set_max_speed(double p_val) { max_speed = p_val; }
+double Player::get_max_speed() const { return max_speed; }
+void Player::set_acceleration(double p_val) { acceleration = p_val; }
+double Player::get_acceleration() const { return acceleration; }
+void Player::set_air_acceleration(double p_val) { air_acceleration = p_val; }
+double Player::get_air_acceleration() const { return air_acceleration; }
+void Player::set_friction(double p_val) { friction = p_val; }
+double Player::get_friction() const { return friction; }
+void Player::set_air_friction(double p_val) { air_friction = p_val; }
+double Player::get_air_friction() const { return air_friction; }
+void Player::set_up_gravity(double p_val) { up_gravity = p_val; }
+double Player::get_up_gravity() const { return up_gravity; }
+void Player::set_down_gravity(double p_val) { down_gravity = p_val; }
+double Player::get_down_gravity() const { return down_gravity; }
+void Player::set_jump_amount(double p_val) { jump_amount = p_val; }
+double Player::get_jump_amount() const { return jump_amount; }
+void Player::set_attack_damage(int p_damage) { attack_damage = p_damage; }
+int Player::get_attack_damage() const { return attack_damage; }
