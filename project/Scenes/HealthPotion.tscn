@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://7odh2hef7doo"]
+
+[ext_resource type="Texture2D" uid="uid://7r7wovk6clrp" path="res://Assets/moneda y consumibles/potions.png" id="2_2ab1b"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0tglm"]
+atlas = ExtResource("2_2ab1b")
+region = Rect2(176, 1, 16, 15)
+
+[sub_resource type="ItemData" id="ItemData_jgi06"]
+item_id = "health_potion"
+display_name = "Health Potion"
+icon = SubResource("AtlasTexture_0tglm")
+item_type = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2qo34"]
+size = Vector2(16, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8oqyd"]
+atlas = ExtResource("2_2ab1b")
+region = Rect2(49, 32, 14, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u060g"]
+size = Vector2(16, 17)
+
+[node name="HealthPotion" type="ItemPickup" unique_id=449845833]
+item_data = SubResource("ItemData_jgi06")
+collision_layer = 4
+lock_rotation = true
+linear_damp = 0.935
+
+[node name="PickupArea" type="Area2D" parent="." unique_id=698007834]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupArea" unique_id=1153879485]
+shape = SubResource("RectangleShape2D_2qo34")
+
+[node name="sprite2d" type="Sprite2D" parent="." unique_id=940123716]
+position = Vector2(-2.3841858e-07, 0)
+scale = Vector2(1.0637558, 0.94189465)
+texture = SubResource("AtlasTexture_8oqyd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1298140119]
+shape = SubResource("RectangleShape2D_u060g")

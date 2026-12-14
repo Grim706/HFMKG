@@ -3,6 +3,8 @@
 #include <godot_cpp/variant/utility_functions.hpp>
 #include "Player.h"
 #include "GameManager.h"
+#include "inventory.h"
+#include "inventory_list_ui.h"
 
 using namespace godot;
 int GameManager::score = 0;
@@ -17,6 +19,7 @@ void GameManager::_bind_methods() {
 
 GameManager::GameManager() {
     rng.instantiate();
+    setDificultProfile();
 }
 
 GameManager::~GameManager() {}
@@ -29,18 +32,23 @@ void GameManager::_ready() {
     rng->randomize();
 
     // Agrega aquí las rutas exactas de todos tus mapas
-    lista_mapas.push_back("res://Scenes/mapa.tscn");
-    lista_mapas.push_back("res://Scenes/mapa_2.tscn");
-    lista_mapas.push_back("res://Scenes/mapa_3.tscn");
-    lista_mapas.push_back("res://Scenes/mapa_4.tscn");
-    lista_mapas.push_back("res://Scenes/mapa_5.tscn");
-    lista_mapas.push_back("res://Scenes/mapa_6.tscn");
-    lista_mapas.push_back("res://Scenes/mapa_7.tscn");
-    lista_mapas.push_back("res://Scenes/mapa_8.tscn");
+    lista_mapas.push_back("res://Scenes/mapas/mapa.tscn");
+    lista_mapas.push_back("res://Scenes/mapas/mapa_2.tscn");
+    lista_mapas.push_back("res://Scenes/mapas/mapa_3.tscn");
+    lista_mapas.push_back("res://Scenes/mapas/mapa_4.tscn");
+    lista_mapas.push_back("res://Scenes/mapas/mapa_5.tscn");
+    lista_mapas.push_back("res://Scenes/mapas/mapa_6.tscn");
+    lista_mapas.push_back("res://Scenes/mapas/mapa_7.tscn");
+    lista_mapas.push_back("res://Scenes/mapas/mapa_8.tscn");
                    
 
     contenedor_mapa = get_node<Node2D>(NodePath("ContenedorMapa"));
     player = get_node<Player>(NodePath("Player"));
+    Inventory *inventory = get_node<Inventory>(NodePath("Inventory"));
+    InventoryListUI *inventory_ui = get_node<InventoryListUI>(NodePath("InventoryListUI"));
+    if (inventory_ui != nullptr && inventory != nullptr) {
+        inventory_ui->set_inventory(inventory);
+    }
 
     // Al iniciar el juego, carga un mapa aleatorio
     generar_orden_mapas();
@@ -163,4 +171,99 @@ int GameManager::get_score() const {
 
 void GameManager::reset_score() {
     score = 0;
+}
+void GameManager::Enemies_defeated() {
+    enemigos_eliminados++;
+}
+void GameManager::setDificultProfile()
+{
+    DifficultyProfile p0;
+    p0.min_kills = 0;
+    p0.enemy_hp_mult = 1.0f;
+    p0.enemy_dmg_mult = 1.0f;
+    p0.weight_heart = 15;
+    p0.weight_health_potion = 20;
+    p0.weight_speed_potion = 18;
+    p0.weight_invincibility_potion = 15;
+    p0.weight_coin = 30;
+
+
+    DifficultyProfile p5;
+    p5.min_kills = 5;
+    p5.enemy_hp_mult = 1.2f;
+    p5.enemy_dmg_mult = 1.15f;
+    p5.weight_heart = 12;
+    p5.weight_health_potion = 15;
+    p5.weight_speed_potion = 13;
+    p5.weight_invincibility_potion = 10;
+    p5.weight_coin = 48;
+
+    DifficultyProfile p1;
+    p1.min_kills = 10;
+    p1.enemy_hp_mult = 1.8f;
+    p1.enemy_dmg_mult = 1.5f;
+    p1.weight_heart = 9;
+    p1.weight_health_potion = 13;
+    p1.weight_speed_potion = 11;
+    p1.weight_invincibility_potion = 9;
+    p1.weight_coin = 50;
+
+
+    perfiles_dificultad.insert(p0);
+    perfiles_dificultad.insert(p5);
+    perfiles_dificultad.insert(p1);
+}
+
+GameManager::LootType GameManager::sortear_recompensa_cofre() {
+    DifficultyProfile perfil = obtener_perfil_dificultad();
+
+    int w_heart = perfil.weight_heart;
+    int w_hp_pot = perfil.weight_health_potion;
+    int w_spd_pot = perfil.weight_speed_potion;
+    int w_inv_pot = perfil.weight_invincibility_potion;
+    int w_coin = perfil.weight_coin;
+
+    // Si el jugador tiene poca vida (ej. <= 30%), aumenta la probabilidad de corazón
+    if (player != nullptr) {
+        float ratio_vida = static_cast<float>(player->get_health()) / 100.0;
+        if (ratio_vida <= 0.30f) {
+            w_heart += 35;
+            w_coin = Math::max(0, w_coin - 20);
+        }
+    }
+
+    int total = w_heart + w_hp_pot + w_spd_pot + w_inv_pot + w_coin;
+    if (total <= 0) {
+        return LootType::COIN;
+    }
+
+    if (rng.is_null()) {
+        rng.instantiate();
+        rng->randomize();
+    }
+
+    int roll = rng->randi_range(0, total - 1);
+
+    if (roll < w_heart) return LootType::HEART;
+    roll -= w_heart;
+    if (roll < w_hp_pot) return LootType::HEALTH_POTION;
+    roll -= w_hp_pot;
+    if (roll < w_spd_pot) return LootType::SPEED_POTION;
+    roll -= w_spd_pot;
+    if (roll < w_inv_pot) return LootType::INVINCIBILITY_POTION;
+
+    return LootType::COIN;
+}
+
+GameManager::DifficultyProfile GameManager::obtener_perfil_dificultad() const {
+    DifficultyProfile mejor_perfil;
+
+    for (const DifficultyProfile &perfil : perfiles_dificultad) {
+        if (perfil.min_kills > enemigos_eliminados) {
+            break;
+        }
+        mejor_perfil = perfil;
+    }
+
+    return mejor_perfil;
 }

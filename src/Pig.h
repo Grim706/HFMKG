@@ -9,6 +9,7 @@
 #include <godot_cpp/classes/ray_cast2d.hpp>
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/classes/collision_shape2d.hpp>
+#include <godot_cpp/classes/shader_material.hpp>
 
 namespace godot {
 
@@ -16,7 +17,7 @@ class Pig : public CharacterBody2D {
     GDCLASS(Pig, CharacterBody2D)
 
 private:
-  AnimatedSprite2D *anim_sprite = nullptr;
+    AnimatedSprite2D *anim_sprite = nullptr;
     Area2D *detection_area = nullptr;
     Area2D *hitbox_area = nullptr;
     CollisionShape2D *hitbox_shape = nullptr;
@@ -30,6 +31,9 @@ private:
 
     
     // Tiempo de espera entre ataques
+    double flash_duration = 0.12; 
+    double flash_timer = 0.0;
+    Ref<ShaderMaterial> flash_material;
 
     int health = 100;
     int daño = 10;
@@ -73,6 +77,8 @@ public:
     void _on_atac_body_entered(Node *body);
     void _on_atac_body_exited(Node *body);
     void _on_animation_finished();
+    void trigger_hit_flash(double duration);
+    void update_hit_flash(double delta);
 };
 
 } // namespace godot

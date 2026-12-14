@@ -2,7 +2,17 @@
 
 [ext_resource type="Texture2D" uid="uid://oggo3pist4se" path="res://Assets/moneda y consumibles/coins-chests-etc-2-0-noborders.png" id="1_2qo34"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_0tglm"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_pu2lt"]
+atlas = ExtResource("1_2qo34")
+region = Rect2(179, 103, 9, 9)
+
+[sub_resource type="ItemData" id="ItemData_jgi06"]
+item_id = "coin"
+display_name = "Moneda"
+icon = SubResource("AtlasTexture_pu2lt")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2qo34"]
+size = Vector2(27, 23)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jgi06"]
 atlas = ExtResource("1_2qo34")
@@ -118,7 +128,10 @@ animations = [{
 "speed": 7.0
 }]
 
-[node name="Coin" type="RigidBody2D" unique_id=200742455]
+[sub_resource type="CircleShape2D" id="CircleShape2D_0tglm"]
+
+[node name="Coin" type="ItemPickup" unique_id=1347107637]
+item_data = SubResource("ItemData_jgi06")
 collision_layer = 4
 lock_rotation = true
 linear_damp = 0.935
@@ -126,9 +139,10 @@ linear_damp = 0.935
 [node name="PickupArea" type="Area2D" parent="." unique_id=698007834]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PickupArea" unique_id=1153879485]
-shape = SubResource("CircleShape2D_0tglm")
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_2qo34")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PickupArea" unique_id=70721035]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=70721035]
 position = Vector2(0, -1)
 scale = Vector2(1.21875, 1.125)
 sprite_frames = SubResource("SpriteFrames_0tglm")

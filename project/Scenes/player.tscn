@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bm6rlgin7n3he" path="res://Assets/Ninja Asset Pack/Ninja Asset Pack/Ninja/Sprites/Sprite Sheets/long jump&fall anim-Sheet.png" id="5_7dp3o"]
 [ext_resource type="Texture2D" uid="uid://c115sdny6ssr0" path="res://Assets/Ninja Asset Pack/Ninja Asset Pack/Ninja/Sprites/Sprite Sheets/run-Sheet.png" id="6_h4iuc"]
 [ext_resource type="Texture2D" uid="uid://bieylpy0la17c" path="res://Assets/Ninja Asset Pack/Ninja Asset Pack/Ninja/Sprites/Sprite Sheets/throw-Sheet.png" id="7_throw"]
+[ext_resource type="PackedScene" uid="uid://cnkgsglxpqxy1" path="res://Scenes/inventorylistui.tscn" id="12_pu2lt"]
 [ext_resource type="PackedScene" uid="uid://cafx0agd6inpv" path="res://Scenes/Health.tscn" id="32_nv4vc"]
 [ext_resource type="Texture2D" uid="uid://cyvd3pau0llk5" path="res://Assets/health/vida/fondo_barra.png" id="33_8gxox"]
 [ext_resource type="Texture2D" uid="uid://b603awknwft4d" path="res://Assets/health/vida/borde_barra.png" id="34_11gg7"]
@@ -324,3 +325,13 @@ position = Vector2(2.5587502, 0)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea" unique_id=245183473]
 position = Vector2(26.44125, 0)
 shape = SubResource("RectangleShape2D_p8yua")
+
+[node name="InventoryListUI" parent="." unique_id=683458717 node_paths=PackedStringArray("inventory") instance=ExtResource("12_pu2lt")]
+inventory = NodePath("../Inventory")
+process_mode = 3
+offset_left = 130.0
+offset_top = -104.0
+offset_right = 130.0
+offset_bottom = -104.0
+
+[node name="Inventory" type="Inventory" parent="." unique_id=365211362]

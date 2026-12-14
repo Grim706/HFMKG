@@ -150,7 +150,29 @@ void Pig::_ready() {
             anim_sprite->connect("animation_finished", cb);
         }
     }
+        if (anim_sprite != nullptr) {
+    Ref<Shader> hit_shader;
+    hit_shader.instantiate();
+    hit_shader->set_code(R"(
+        shader_type canvas_item;
 
+        uniform float flash_intensity : hint_range(0.0, 1.0) = 0.0;
+        uniform vec4 flash_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+
+        void fragment() {
+            vec4 tex_color = texture(TEXTURE, UV);
+            vec3 mixed_rgb = mix(tex_color.rgb, flash_color.rgb, flash_intensity);
+            COLOR = vec4(mixed_rgb, tex_color.a);
+        }
+    )");
+
+    flash_material.instantiate();
+    flash_material->set_shader(hit_shader);
+    flash_material->set_shader_parameter("flash_intensity", 0.0);
+    flash_material->set_shader_parameter("flash_color", Color(1.0, 1.0, 1.0, 1.0));
+
+    anim_sprite->set_material(flash_material);
+    }
     patrulla_inicio_x = get_global_position().x;
 
     if (detection_area != nullptr) {
@@ -208,11 +230,36 @@ void Pig::damage_enemy(int damage, Node2D *source) {
         }
         return;
     }
-
+    trigger_hit_flash(0.12);
     hit_enemy(source);
 }
 
+void Pig::trigger_hit_flash(double duration) {
+    flash_timer = duration;
+    if (flash_material.is_valid()) {
+        flash_material->set_shader_parameter("flash_intensity", 1.0);
+    }
+}
+
+void Pig::update_hit_flash(double delta) {
+    if (flash_timer <= 0.0) {
+        return;
+    }
+
+    flash_timer -= delta;
+    if (flash_timer <= 0.0) {
+        flash_timer = 0.0;
+        if (flash_material.is_valid()) {
+            flash_material->set_shader_parameter("flash_intensity", 0.0);
+        }
+    }
+}
+
 void Pig::hit_enemy(Node2D *source) {
+    if (atacando) {
+        return;
+    }
+
     is_hit = true;
     atacando = false;
     hitbox_window_active = false;
@@ -248,6 +295,7 @@ void Pig::_physics_process(double delta) {
  if (Engine::get_singleton()->is_editor_hint()) {
         return;
     }
+    update_hit_flash(delta);   
 
     Vector2 vel = get_velocity();
     //vel.y += GRAVEDAD;

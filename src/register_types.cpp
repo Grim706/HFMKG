@@ -25,7 +25,10 @@
 #include "SceneTransition.h"
 #include "MenuPausa.h"
 #include "Cofre.h"
-#include "Coin.h"
+#include "ItemPickup.h"
+#include "item_data.h"
+#include "inventory.h"
+#include "inventory_list_ui.h"
 
 
 using namespace godot;
@@ -55,9 +58,10 @@ void initialize_gdextension_types(ModuleInitializationLevel p_level)
 	GDREGISTER_CLASS(SceneTransition);
 	GDREGISTER_CLASS(MenuPausa);
 	GDREGISTER_CLASS(Cofre);
-	GDREGISTER_CLASS(Coin);
-
-
+	GDREGISTER_CLASS(ItemPickup);
+	GDREGISTER_CLASS(ItemData);
+	GDREGISTER_CLASS(Inventory);
+	GDREGISTER_CLASS(InventoryListUI);
 	if (game_state_instance == nullptr) {
 		game_state_instance = memnew(GameState);
 	}

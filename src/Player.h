@@ -12,6 +12,7 @@
 #include <godot_cpp/classes/packed_scene.hpp>
 #include <godot_cpp/variant/node_path.hpp>
 #include <godot_cpp/classes/node.hpp>
+#include "item_data.h"
 namespace godot {
 
 class Player : public CharacterBody2D {
@@ -19,6 +20,8 @@ class Player : public CharacterBody2D {
 
 private:
     double speed = 200.0;
+    double speed_multiplier = 1.0;
+    double speed_boost_remaining = 0.0;
     double jump_velocity = -400.0;
     const double tiempo_lanzamiento_kunai = 0.25;
     int health = 100;
@@ -45,6 +48,8 @@ protected:
     static void _bind_methods();
 
 public:
+    static constexpr int MAX_HEALTH = 100;
+
     Player();
     ~Player();
     void _ready() override; // 3. Añade _ready para buscar el nodo
@@ -56,6 +61,9 @@ public:
     void _on_hurtbox_area_entered(Area2D *area);
     void set_health(int p_health);
     int get_health() const;
+    bool curar(int p_amount);
+    bool aplicar_aumento_velocidad(double p_bonus, double p_duration);
+    void _on_item_used(const Ref<ItemData> &p_item);
     void set_health_bar_path(const NodePath &p_path);
     NodePath get_health_bar_path() const;
     void actualizar_barra_vida();

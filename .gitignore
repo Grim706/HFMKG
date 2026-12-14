@@ -54,3 +54,7 @@ CMakeUserPresets.json
 # Python cache
 __pycache__/
 *.pyc
+
+
+# Ignorar carpeta godot-cpp ya presente en el repo
+godot-cpp/

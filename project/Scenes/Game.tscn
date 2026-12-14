@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dadw8roegckx1" path="res://Scenes/mapa.tscn" id="1_iukft"]
 [ext_resource type="PackedScene" uid="uid://ck0pwi8kepej2" path="res://Scenes/player.tscn" id="2_gl6un"]
 [ext_resource type="AudioStream" uid="uid://01xosq0y14m7" path="res://Assets/BandaSonora/juego/Dungeon 04.ogg" id="3_j5yw3"]
+[ext_resource type="PackedScene" uid="uid://cnkgsglxpqxy1" path="res://Scenes/inventorylistui.tscn" id="4_inventory"]
 
 [node name="GameManager" type="GameManager" unique_id=336164525]
 
@@ -14,3 +15,11 @@ position = Vector2(-67, -13)
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1672555547]
 stream = ExtResource("3_j5yw3")
 autoplay = true
+
+[node name="InventoryListUI" parent="." unique_id=683458717 instance=ExtResource("4_inventory")]
+offset_left = 60.0
+offset_top = -50.0
+offset_right = 60.0
+offset_bottom = -50.0
+
+[node name="Inventory" type="Inventory" parent="." unique_id=1847335699]

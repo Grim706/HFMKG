@@ -20,13 +20,16 @@
 #include <godot_cpp/classes/scene_tree.hpp>
 #include <godot_cpp/classes/window.hpp>
 #include "GameOverScreen.h"
-#include <godot_cpp/classes/camera2d.hpp>
 #include <godot_cpp/classes/tile_map_layer.hpp>
 #include <godot_cpp/classes/tile_set.hpp>
 #include <godot_cpp/classes/camera2d.hpp>
 #include <godot_cpp/classes/tile_map_layer.hpp>
 #include <godot_cpp/classes/tile_set.hpp>
 #include "SetDePrueba.h"
+#include "inventory.h"
+#include "PocionVida.h"
+#include "PocionVelocidad.h"
+#include <algorithm>
 using namespace godot;
 
 void Player::_bind_methods() {
@@ -35,6 +38,7 @@ void Player::_bind_methods() {
 
     ClassDB::bind_method(D_METHOD("set_health", "p_health"), &Player::set_health);
     ClassDB::bind_method(D_METHOD("get_health"), &Player::get_health);
+    ClassDB::bind_method(D_METHOD("_on_item_used", "item"), &Player::_on_item_used);
     ADD_PROPERTY(PropertyInfo(Variant::INT, "health"), "set_health", "get_health");
 
     ClassDB::bind_method(D_METHOD("_on_animation_finished"), &Player::_on_animation_finished);
@@ -56,15 +60,48 @@ void Player::_bind_methods() {
 
 Player::Player() {}
 void Player::set_health(int p_health) {
-    health = p_health;
-    if (health < 0) {
-        health = 0;
-    }
+    health = std::max(0, std::min(p_health, MAX_HEALTH));
     actualizar_barra_vida();
 }
 
 int Player::get_health() const {
     return health;
+}
+
+bool Player::curar(int p_amount) {
+    if (is_dead || p_amount <= 0 || health >= MAX_HEALTH) {
+        return false;
+    }
+
+    set_health(health + p_amount);
+    return true;
+}
+
+bool Player::aplicar_aumento_velocidad(double p_bonus, double p_duration) {
+    if (p_bonus <= 0.0 || p_duration <= 0.0 || is_dead) {
+        return false;
+    }
+
+    speed_multiplier = 1.0 + p_bonus;
+    speed_boost_remaining = p_duration;
+    return true;
+}
+
+void Player::_on_item_used(const Ref<ItemData> &p_item) {
+    if (p_item.is_null()) {
+        return;
+    }
+
+    switch (p_item->get_item_type()) {
+        case ItemData::TYPE_HEAL_POTION:
+            PocionVida::aplicar(this, p_item);
+            break;
+        case ItemData::TYPE_SPEED_POTION:
+            PocionVelocidad::aplicar(this, p_item);
+            break;
+        default:
+            break;
+    }
 }
 
 void Player::set_health_bar_path(const NodePath &p_path) {
@@ -97,6 +134,18 @@ Player::~Player() {}
 void Player::_ready() {
     if (Engine::get_singleton()->is_editor_hint()) {
         return;
+    }
+
+    SceneTree *tree = get_tree();
+    Node *scene = tree != nullptr ? tree->get_current_scene() : nullptr;
+    Inventory *inventory = scene != nullptr
+                               ? Object::cast_to<Inventory>(scene->find_child("Inventory", true, false))
+                               : nullptr;
+    if (inventory != nullptr) {
+        Callable item_used_callback(this, "_on_item_used");
+        if (!inventory->is_connected("item_used", item_used_callback)) {
+            inventory->connect("item_used", item_used_callback);
+        }
     }
 
     proyectil_scene = ResourceLoader::get_singleton()->load(String(proyectil_scene_path));
@@ -217,6 +266,14 @@ void Player::_physics_process(double delta) {
         return;
     }
 
+    if (speed_boost_remaining > 0.0) {
+        speed_boost_remaining -= delta;
+        if (speed_boost_remaining <= 0.0) {
+            speed_boost_remaining = 0.0;
+            speed_multiplier = 1.0;
+        }
+    }
+
     Input *input = Input::get_singleton();
     Vector2 velocity = get_velocity();
 
@@ -265,7 +322,7 @@ void Player::_physics_process(double delta) {
         // Movimiento horizontal
       double direction = input->get_axis("ui_left", "ui_right");
     if (direction != 0.0) {
-    velocity.x = direction * speed;
+    velocity.x = direction * speed * speed_multiplier;
 
     bool mirando_izquierda = (direction < 0.0);
     if (anim_sprite != nullptr) {
@@ -426,6 +483,7 @@ void Player::AjustarCamara()
             cam->set_limit(SIDE_TOP, static_cast<int32_t>(global_top_left.y));
             cam->set_limit(SIDE_RIGHT, static_cast<int32_t>(global_bottom_right.x));
             cam->set_limit(SIDE_BOTTOM, static_cast<int32_t>(global_bottom_right.y));
+         //   cam->set_zoom(Vector2(3.5f, 3.5f));
         }
     }
 
@@ -597,7 +655,7 @@ if (get_tree() != nullptr && get_tree()->get_current_scene() != nullptr) {
 // Ejemplo en Player.cpp usando un Area2D llamado "InteractArea"
 void Player::_on_interact_area_entered(Area2D *p_area) {
     if (p_area != nullptr) {
-        UtilityFunctions::print("Entro area: ", p_area->get_name(), " padre: ", p_area->get_parent()->get_name());
+      //  UtilityFunctions::print("Entro area: ", p_area->get_name(), " padre: ", p_area->get_parent()->get_name());
         current_interactable = p_area->get_parent();
     }
 }

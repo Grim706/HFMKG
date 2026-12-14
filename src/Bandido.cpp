@@ -65,6 +65,30 @@ void Bandido::_ready() {
     }
     }
     
+    if (anim_sprite != nullptr) {
+    Ref<Shader> hit_shader;
+    hit_shader.instantiate();
+    hit_shader->set_code(R"(
+        shader_type canvas_item;
+
+        uniform float flash_intensity : hint_range(0.0, 1.0) = 0.0;
+        uniform vec4 flash_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+
+        void fragment() {
+            vec4 tex_color = texture(TEXTURE, UV);
+            vec3 mixed_rgb = mix(tex_color.rgb, flash_color.rgb, flash_intensity);
+            COLOR = vec4(mixed_rgb, tex_color.a);
+        }
+    )");
+
+    flash_material.instantiate();
+    flash_material->set_shader(hit_shader);
+    flash_material->set_shader_parameter("flash_intensity", 0.0);
+    flash_material->set_shader_parameter("flash_color", Color(1.0, 1.0, 1.0, 1.0));
+
+    anim_sprite->set_material(flash_material);
+    }
+    
     if (!proyectil_scene_path.is_empty()) {
         proyectil_scene = ResourceLoader::get_singleton()->load(String(proyectil_scene_path));
     }
@@ -394,6 +418,10 @@ void Bandido::damage_enemy(int damage, Node2D *source) {
 }
 
 void Bandido::hit_enemy(Node2D *source) {
+    if (atacando) {
+        return;
+    }
+
     is_hit = true;
     atacando = false;
 

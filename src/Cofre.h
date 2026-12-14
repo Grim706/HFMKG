@@ -21,6 +21,13 @@ private:
 
 protected:
     static void _bind_methods();
+    enum Items {
+        HEART,
+        HEALTH_POTION,
+        SPEED_POTION,
+        INVINCIBILITY_POTION,
+        COIN,
+    };
 
 public:
     void _ready() override;

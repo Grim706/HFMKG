@@ -37,10 +37,12 @@ private:
     static constexpr double GRAVEDAD = 980.0;
     Ref<PackedScene> proyectil_scene;
     NodePath proyectil_scene_path = NodePath("res://Scenes/proyectil.tscn");
-     Ref<ShaderMaterial> flash_material;
-    double flash_timer = 0.0;
     void seguir_jugador();
     bool disparar();
+
+    double flash_duration = 0.12; 
+    double flash_timer = 0.0;
+    Ref<ShaderMaterial> flash_material;
 
     int health = 100;
     bool is_hit = false;

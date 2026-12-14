@@ -7,6 +7,7 @@
 #include <godot_cpp/variant/callable.hpp>
 #include <godot_cpp/variant/node_path.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
+#include "inventory_list_ui.h"
 
 using namespace godot;
 
@@ -52,6 +53,16 @@ void MenuPausa::_input(const Ref<InputEvent> &p_event) {
     }
 
     if (p_event->is_action_pressed("Pause")) {
+        SceneTree *tree = get_tree();
+        Node *scene = tree != nullptr ? tree->get_current_scene() : nullptr;
+        InventoryListUI *inventory_ui = scene != nullptr
+                                            ? Object::cast_to<InventoryListUI>(
+                                                  scene->find_child("InventoryListUI", true, false))
+                                            : nullptr;
+        if (inventory_ui != nullptr && inventory_ui->get_is_open()) {
+            return;
+        }
+
         toggle_pause();
     }
 }
