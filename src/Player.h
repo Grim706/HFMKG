@@ -12,6 +12,7 @@
 #include <godot_cpp/classes/input_event.hpp>
 #include <godot_cpp/variant/node_path.hpp>
 #include <godot_cpp/core/class_db.hpp>
+#include <godot_cpp/classes/audio_stream_player2d.hpp>
 
 namespace godot {
 
@@ -25,6 +26,13 @@ public:
     };
 
 private:
+
+    // --- AudioStreamPlayer2D references for sound effects ---
+    AudioStreamPlayer2D *slash_sfx = nullptr;
+    AudioStreamPlayer2D *jump_sfx = nullptr;
+    AudioStreamPlayer2D *kunai_sfx = nullptr;
+    AudioStreamPlayer2D *hurt_sfx = nullptr;
+
     // --- Ninja movement, climbing & dual-AnimationPlayer state ---
     State state = MOVE;
 

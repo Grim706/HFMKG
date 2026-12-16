@@ -148,6 +148,12 @@ void Player::_ready() {
         }
     }
 
+    // --- AudioStreamPlayer2D references for sound effects ---
+    slash_sfx = get_node<AudioStreamPlayer2D>(NodePath("slash sfx"));
+    jump_sfx = get_node<AudioStreamPlayer2D>(NodePath("jump sfx"));
+    kunai_sfx = get_node<AudioStreamPlayer2D>(NodePath("kunai sfx"));
+    hurt_sfx = get_node<AudioStreamPlayer2D>(NodePath("hurt sfx"));
+
     AjustarCamara();
 }
 
@@ -237,6 +243,9 @@ void Player::_physics_process(double delta) {
                 }
                 if (animation_player_upper != nullptr) {
                     animation_player_upper->play("attack");
+                }
+                if (slash_sfx != nullptr) {
+                    slash_sfx->play();
                 }
                 if (area_2d != nullptr) {
                     TypedArray<Node2D> overlapping = area_2d->get_overlapping_bodies();
@@ -372,6 +381,10 @@ void Player::lanzar_proyectil() {
         return;
     }
 
+    if (kunai_sfx != nullptr) {
+        kunai_sfx->play();
+    }
+
     Node *instance = kunai_scene->instantiate();
     Kunai *k = Object::cast_to<Kunai>(instance);
     if (k != nullptr) {
@@ -393,6 +406,10 @@ void Player::jump() {
     Vector2 vel = get_velocity();
     vel.y = -jump_amount;
     set_velocity(vel);
+    if (jump_sfx != nullptr) 
+    {
+        jump_sfx->play();
+    }
 }
 
 void Player::accelerate_horizontal(double horizontal_direction, double delta) {
@@ -474,6 +491,11 @@ void Player::damage_player(int damage, Node2D *source) {
     }
 
     health -= damage;
+
+    if (hurt_sfx != nullptr) {
+        hurt_sfx->play();
+    }
+    
     if (health <= 0) {
         health = 0;
         is_dead = true;
