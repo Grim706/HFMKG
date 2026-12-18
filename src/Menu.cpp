@@ -29,6 +29,8 @@ void Menu::_bind_methods() {
     ClassDB::bind_method(D_METHOD("on_master_volume_changed", "value"), &Menu::on_master_volume_changed);
     ClassDB::bind_method(D_METHOD("on_music_volume_changed", "value"), &Menu::on_music_volume_changed);
     ClassDB::bind_method(D_METHOD("on_sfx_volume_changed", "value"), &Menu::on_sfx_volume_changed);
+
+    ClassDB::bind_method(D_METHOD("on_tutorial_pressed"), &Menu::on_tutorial_pressed);
 }
 
 void Menu::_ready() {
@@ -106,6 +108,15 @@ void Menu::_ready() {
         sfx_slider->connect("value_changed", Callable(this, "on_sfx_volume_changed"));
     }
 
+    tutorial_panel = Object::cast_to<Control>(find_child("tutorial_panel", true, false));
+    if (tutorial_panel) {
+        tutorial_panel->set_visible(false);
+    }
+
+    if (Button *tutorial_btn = Object::cast_to<Button>(find_child("Tutorial", true, false))) {
+        tutorial_btn->connect("pressed", Callable(this, "on_tutorial_pressed"));
+    }
+
     load_and_apply_settings();
     update_menu_visibility(true, false, false, false);
 }
@@ -180,6 +191,12 @@ void Menu::on_audio_tab_pressed() {
 }
 
 void Menu::on_back_pressed() {
+
+    if (tutorial_panel && tutorial_panel->is_visible()) {
+        update_menu_visibility(true, false, false, false);
+        return;
+    }
+
     bool in_subpanel = (video_panel && video_panel->is_visible()) ||
                        (audio_panel && audio_panel->is_visible());
 
@@ -261,11 +278,22 @@ void Menu::on_sfx_volume_changed(double value) {
     save_settings();
 }
 
+void Menu::on_tutorial_pressed() {
+    update_menu_visibility(false, false, false, false);
+    if (tutorial_panel) {
+        tutorial_panel->set_visible(true);
+    }
+    if (back_button) {
+        back_button->set_visible(true);
+    }
+}
+
 void Menu::update_menu_visibility(bool show_main, bool show_options, bool show_video, bool show_audio) {
     if (main_menu_panel) main_menu_panel->set_visible(show_main);
     if (options_panel) options_panel->set_visible(show_options);
     if (video_panel) video_panel->set_visible(show_video);
     if (audio_panel) audio_panel->set_visible(show_audio);
+    if (tutorial_panel) tutorial_panel->set_visible(false);
 
     bool in_options_flow = show_options || show_video || show_audio;
     if (back_button) {

@@ -26,6 +26,7 @@ private:
     Slider *music_slider = nullptr;
     Slider *sfx_slider = nullptr;
     BaseButton *back_button = nullptr;
+    Control *tutorial_panel = nullptr;
 
     double master_volume = 1.0;
     double music_volume = 1.0;
@@ -55,6 +56,7 @@ public:
     void on_back_pressed();
     void on_video_tab_pressed();
     void on_audio_tab_pressed();
+    void on_tutorial_pressed();
 
     void on_resolution_selected(int index);
     void on_fullscreen_toggled(bool pressed);
