@@ -9,8 +9,9 @@
 [node name="ContenedorMapa" parent="." unique_id=946620708 instance=ExtResource("1_iukft")]
 
 [node name="Player" parent="." unique_id=1520291925 instance=ExtResource("2_gl6un")]
-position = Vector2(-67, -13)
+position = Vector2(-1096, 408)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1672555547]
 stream = ExtResource("3_j5yw3")
 autoplay = true
+bus = &"Music"
