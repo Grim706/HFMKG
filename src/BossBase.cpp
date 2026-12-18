@@ -10,6 +10,8 @@
 #include <godot_cpp/variant/utility_functions.hpp>
 #include <godot_cpp/variant/vector2.hpp>
 #include <godot_cpp/classes/scene_tree.hpp>
+#include <godot_cpp/classes/audio_stream_player2d.hpp>
+
 
 VARIANT_ENUM_CAST(BossBase::State);
 
@@ -71,6 +73,11 @@ void BossBase::_ready() {
     attack_area = Object::cast_to<Area2D>(get_node_or_null("Hitbox"));
     melee_range_area = Object::cast_to<Area2D>(get_node_or_null("MeleeRangeArea"));
     ranged_range_area = Object::cast_to<Area2D>(get_node_or_null("RangedRangeArea"));
+    sfx_attack = Object::cast_to<AudioStreamPlayer2D>(get_node_or_null("sfxbossattack"));
+    sfx_cast   = Object::cast_to<AudioStreamPlayer2D>(get_node_or_null("sfxbosscast"));
+    sfx_hit    = Object::cast_to<AudioStreamPlayer2D>(get_node_or_null("sfxbosshit"));
+    sfx_dead   = Object::cast_to<AudioStreamPlayer2D>(get_node_or_null("sfxbossdead"));
+    
 
     if (anim_sprite != nullptr) {
     Callable cb(this, "_on_animation_finished");
@@ -248,8 +255,10 @@ void BossBase::set_state(int new_state) {
                     break;
                 case STATE_ATTACK:
                     if (current_attack == ATTACK_RANGED && frames->has_animation("Cast")) {
+                            play_sfx(sfx_cast);
                             anim_sprite->play("Cast");
                         } else if (current_attack == ATTACK_MELEE && frames->has_animation("Atack")) {
+                            play_sfx(sfx_attack, 0.96f, 1.04f);
                             anim_sprite->play("Atack");
                         } 
                         break;
@@ -508,8 +517,10 @@ void BossBase::take_damage(int amount) {
     hp -= amount;
     if (hp <= 0) {
         hp = 0;
+        play_sfx(sfx_dead);
         set_state(STATE_DEAD);
     } else {
+        play_sfx(sfx_hit, 0.95f, 1.05f);
         attack_timer = 0.0;
         set_state(STATE_HURT);
     }
@@ -589,6 +600,7 @@ void BossBase::damage_enemy(int damage, Node2D *source) {
         current_attack = ATTACK_NONE;
         melee_hitbox_active = false;
         attack_timer = 0.0;
+        play_sfx(sfx_dead);
         set_state(STATE_DEAD);
 
         if (get_tree() != nullptr && get_tree()->get_current_scene() != nullptr) {
@@ -606,6 +618,7 @@ void BossBase::damage_enemy(int damage, Node2D *source) {
     //double knockback_y = -120.0;
     double dir_x = 0.0;
     trigger_hit_flash(flash_duration);
+    play_sfx(sfx_hit, 0.95f, 1.05f);
     if (source != nullptr) {
         double boss_x = get_global_position().x;
         double source_x = source->get_global_position().x;
@@ -637,4 +650,18 @@ void BossBase::damage_enemy(int damage, Node2D *source) {
 
     }
 }
+
+// boss sfx 
+void BossBase::play_sfx(AudioStreamPlayer2D *player, float min_pitch, float max_pitch) {
+    if (!player) return;
+
+    if (max_pitch > min_pitch) {
+        player->set_pitch_scale(UtilityFunctions::randf_range(min_pitch, max_pitch));
+    } else {
+        player->set_pitch_scale(1.0f);
+    }
+    player->stop(); // optional: avoids muddy overlap on rapid hits
+    player->play();
+}
+
 } // namespace godot

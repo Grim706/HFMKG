@@ -2519,7 +2519,7 @@ size_flags_vertical = 1
 offset_transform_enabled = true
 max_value = 1.0
 step = 0.01
-value = 0.12
+value = 0.11
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="ColorRect/audio" unique_id=734642942]
 layout_mode = 2

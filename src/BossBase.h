@@ -11,6 +11,8 @@
 #include <godot_cpp/classes/collision_shape2d.hpp>
 #include <godot_cpp/classes/shader.hpp>
 #include <godot_cpp/classes/shader_material.hpp>
+#include <godot_cpp/classes/audio_stream_player2d.hpp>
+
 
 
 namespace godot {
@@ -96,6 +98,14 @@ private:
     void finish_attack();
     
     void apply_gravity_and_move(double delta, double vel_x);
+
+    // BossBase.h (private)
+    AudioStreamPlayer2D *sfx_attack = nullptr;
+    AudioStreamPlayer2D *sfx_cast = nullptr;
+    AudioStreamPlayer2D *sfx_dead = nullptr;
+    AudioStreamPlayer2D *sfx_hit = nullptr;
+
+    void play_sfx(AudioStreamPlayer2D *player, float min_pitch = 1.0f, float max_pitch = 1.0f);
 
 protected:
     static void _bind_methods();

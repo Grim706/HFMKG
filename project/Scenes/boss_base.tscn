@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://dng1hngo8vas7"]
 
 [ext_resource type="Texture2D" uid="uid://dpqeiweed4j4r" path="res://Assets/Individual Sprite/SpriteSheet/Bringer-of-Death-SpritSheet.png" id="1_w0cfs"]
+[ext_resource type="AudioStream" uid="uid://bheydkvwniace" path="res://Assets/sfx/firesfx.mp3" id="2_sadmv"]
+[ext_resource type="AudioStream" uid="uid://c573bg4e6rgks" path="res://Assets/sfx/castsound.mp3" id="3_of260"]
+[ext_resource type="AudioStream" uid="uid://cur75eb5630ga" path="res://Assets/sfx/gruntsfx.mp3" id="4_6miri"]
+[ext_resource type="AudioStream" uid="uid://3l2nw84c0i0n" path="res://Assets/sfx/monster-death-defeat-scream.mp3" id="5_3hpsl"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sadmv"]
 atlas = ExtResource("1_w0cfs")
@@ -364,7 +368,7 @@ size = Vector2(315, 118.90625)
 position = Vector2(-35, -41)
 scale = Vector2(1.0517857, 0.89381725)
 sprite_frames = SubResource("SpriteFrames_rnnjb")
-animation = &"Cast"
+animation = &"Dead"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=866308394]
@@ -402,3 +406,24 @@ collision_layer = 8
 position = Vector2(-10, -52)
 shape = SubResource("RectangleShape2D_sadmv")
 debug_color = Color(0.7767947, 0.36601335, 0.6374745, 0.41960785)
+
+[node name="sfxbossattack" type="AudioStreamPlayer2D" parent="." unique_id=413885680]
+stream = ExtResource("2_sadmv")
+volume_db = 20.0
+pitch_scale = 1.62
+bus = &"SFX"
+
+[node name="sfxbosscast" type="AudioStreamPlayer2D" parent="." unique_id=211029034]
+stream = ExtResource("3_of260")
+volume_db = 6.0
+bus = &"SFX"
+
+[node name="sfxbosshit" type="AudioStreamPlayer2D" parent="." unique_id=1524251188]
+stream = ExtResource("4_6miri")
+volume_db = 12.0
+bus = &"SFX"
+
+[node name="sfxbossdead" type="AudioStreamPlayer2D" parent="." unique_id=387869866]
+stream = ExtResource("5_3hpsl")
+volume_db = 12.0
+bus = &"SFX"
