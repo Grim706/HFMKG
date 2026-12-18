@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://xk7afnjdkfhy"]
 
 [ext_resource type="FontFile" uid="uid://8xa8odsof0qe" path="res://Assets/Fonts/kenvector_future.ttf" id="1_ojehl"]
+[ext_resource type="AudioStream" uid="uid://cl3q111ctattf" path="res://Assets/sfx/game-over.mp3" id="2_8fo1c"]
 
 [node name="GameOverScreen" type="GameOverScreen" unique_id=194697976]
 anchors_preset = 15
@@ -60,3 +61,9 @@ theme_override_fonts/font = ExtResource("1_ojehl")
 placeholder_text = "introduce tu nombre"
 alignment = 1
 metadata/_edit_use_anchors_ = true
+
+[node name="gameover" type="AudioStreamPlayer2D" parent="." unique_id=1413130395]
+stream = ExtResource("2_8fo1c")
+volume_db = 24.0
+autoplay = true
+bus = &"SFX"

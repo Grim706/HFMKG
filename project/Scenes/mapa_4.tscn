@@ -843,3 +843,4 @@ tile_map_data = PackedByteArray("AAD3//7/AAABAAYAABD5//7/AAABAAYAAAD4//7/AAABAAY
 tile_set = SubResource("TileSet_02mfq")
 
 [node name="ninja" parent="." unique_id=1776871779 instance=ExtResource("6_yqug0")]
+position = Vector2(23, 175)
