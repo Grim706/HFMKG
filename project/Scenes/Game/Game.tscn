@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bx8r8del60g25"]
+
+[ext_resource type="PackedScene" uid="uid://k4o1s5jkj1o6" path="res://Scenes/mapas/mapa_5.tscn" id="1_y3kpf"]
+[ext_resource type="PackedScene" uid="uid://co5cl0j8qvusb" path="res://Scenes/Player/ninja.tscn" id="2_3k6gv"]
+[ext_resource type="AudioStream" uid="uid://01xosq0y14m7" path="res://Assets/BandaSonora/juego/Dungeon 04.ogg" id="3_j5yw3"]
+[ext_resource type="PackedScene" uid="uid://cwbhp2f5q3pcd" path="res://Scenes/Game/Cards.tscn" id="5_7lihs"]
+[ext_resource type="PackedScene" uid="uid://bhil8w5wdgk6x" path="res://Scenes/MenuPausa.tscn" id="6_fgofq"]
+
+[node name="GameManager" type="GameManager" unique_id=336164525]
+
+[node name="ContenedorMapa" parent="." unique_id=558608516 instance=ExtResource("1_y3kpf")]
+
+[node name="Player" parent="." unique_id=589753386 instance=ExtResource("2_3k6gv")]
+position = Vector2(-68, -17)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1672555547]
+stream = ExtResource("3_j5yw3")
+autoplay = true
+bus = &"Music"
+
+[node name="Cards" parent="." unique_id=1720812877 instance=ExtResource("5_7lihs")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=737665090]
+layer = 3
+
+[node name="Control" parent="CanvasLayer" unique_id=591096123 instance=ExtResource("6_fgofq")]
+size_flags_horizontal = 6
+size_flags_vertical = 6

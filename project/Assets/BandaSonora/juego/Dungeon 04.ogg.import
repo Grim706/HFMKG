@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/Dungeon 04.ogg-7831d908b692183f84400f2f98e8c4
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

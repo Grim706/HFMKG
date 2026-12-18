@@ -10,6 +10,7 @@
 #include "Pig.h"
 #include "Proyectil.h"
 #include "Bandido.h"
+#include "BombEnemy.h"
 #include "GameOverScreen.h"
 #include "GameState.h"
 #include "register_types.h"
@@ -17,6 +18,7 @@
 #include "scoreboard_screen.h"
 #include "GameManager.h"
 #include "Puerta.h"
+#include "PuertaAutomatica.h"
 #include "Lava.h"
 #include "SetDePrueba.h"
 #include "BossBase.h"
@@ -29,6 +31,8 @@
 #include "item_data.h"
 #include "inventory.h"
 #include "inventory_list_ui.h"
+#include "Player/ninja.h"
+#include "Player/Kunai.h"
 
 
 using namespace godot;
@@ -44,12 +48,14 @@ void initialize_gdextension_types(ModuleInitializationLevel p_level)
 	GDREGISTER_CLASS(Pig);
 	GDREGISTER_CLASS(Proyectil);
 	GDREGISTER_CLASS(Bandido);
+	GDREGISTER_CLASS(BombEnemy);
 	GDREGISTER_CLASS(GameOverScreen);
 	GDREGISTER_CLASS(GameState);
 	GDREGISTER_CLASS(ScoreboardScreen);
 	GDREGISTER_CLASS(TopScores);
 	GDREGISTER_CLASS(GameManager);
 	GDREGISTER_CLASS(Puerta);
+	GDREGISTER_CLASS(PuertaAutomatica);
 	GDREGISTER_CLASS(Lava);
 	GDREGISTER_CLASS(SetDePrueba);
 	GDREGISTER_CLASS(BossBase);
@@ -62,6 +68,8 @@ void initialize_gdextension_types(ModuleInitializationLevel p_level)
 	GDREGISTER_CLASS(ItemData);
 	GDREGISTER_CLASS(Inventory);
 	GDREGISTER_CLASS(InventoryListUI);
+	GDREGISTER_CLASS(Ninja);
+	GDREGISTER_CLASS(Kunai);
 	if (game_state_instance == nullptr) {
 		game_state_instance = memnew(GameState);
 	}

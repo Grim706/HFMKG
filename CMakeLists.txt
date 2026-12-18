@@ -5,26 +5,27 @@ cmake_minimum_required(VERSION 3.17)
 if(CMAKE_C_COMPILER)
 endif()
 
-set(LIBNAME "EXTENSION-NAME") # "The name of the library"
+set(LIBNAME "hfmkg")
 set(GODOT_PROJECT_DIR "project" CACHE STRING "The directory of a Godot project folder")
+set(GODOTCPP_API_VERSION "4.3" CACHE STRING "Godot API version to target")
+option(GODOTCPP_DISABLE_EXCEPTIONS "Disable exception handling in godot-cpp" OFF)
 
 # Make sure all the dependencies are satisfied
 find_package(Python3 3.4 REQUIRED)
-find_program(GIT git REQUIRED)
+find_package(Git REQUIRED)
 
 # Ensure godot-cpp submodule has been updated
 if(NOT EXISTS "${CMAKE_CURRENT_LIST_DIR}/godot-cpp/src")
-    message(NOTICE "godot-cpp bindings source not found")
-    message(NOTICE "initializing/updating the godot-cpp submodule...")
-
-    # update the c++ bindings submodule to populate it with the necessary source for the library
     execute_process(
-        COMMAND git submodule update --init godot-cpp
-        WORKING_DIRECTORY ${CMAKE_CURRENT_LIST_DIR}
-        COMMAND_ERROR_IS_FATAL ANY
+        COMMAND "${GIT_EXECUTABLE}" submodule update --init --recursive -- godot-cpp
+        WORKING_DIRECTORY "${CMAKE_CURRENT_LIST_DIR}"
+        RESULT_VARIABLE GIT_SUBMODULE_RESULT
     )
+    if(NOT GIT_SUBMODULE_RESULT EQUAL 0)
+        message(FATAL_ERROR "Failed to initialize the godot-cpp submodule.")
+    endif()
 endif()
-add_subdirectory(godot-cpp SYSTEM)
+add_subdirectory(godot-cpp)
 
 # When compiling for emscripten, this toolchainhack needs to be included.
 # set(CMAKE_PROJECT_<project-name>_INCLUDE ${godot-cpp_SOURCE_DIR}/cmake/emsdkHack.cmake)
@@ -42,49 +43,66 @@ get_target_property(GODOTCPP_SUFFIX godot::cpp GODOTCPP_SUFFIX)
 get_target_property(GODOTCPP_PLATFORM godot::cpp GODOTCPP_PLATFORM)
 
 # Now we can specify our own project which will inherit any global cmake properties or variables that have been defined.
-project(godot-cpp-template
+project(hfmkg
     VERSION 1.0
-    DESCRIPTION "This repository serves as a quickstart template for GDExtension development with Godot 4.0+."
-    HOMEPAGE_URL "https://github.com/enetheru/godot-cpp-template/tree/main"
+    DESCRIPTION "HFMKG Godot GDExtension"
     LANGUAGES CXX
 )
 
-add_library(${LIBNAME} SHARED)
-
-target_sources(${LIBNAME}
-    PRIVATE
-    src/register_types.cpp
-    src/register_types.h
-    src/example_class.cpp
-    src/example_class.h
+file(GLOB HFMKG_SOURCES CONFIGURE_DEPENDS
+    "${PROJECT_SOURCE_DIR}/src/*.cpp"
+    "${PROJECT_SOURCE_DIR}/src/Enemies/*.cpp"
+    "${PROJECT_SOURCE_DIR}/src/Game/*.cpp"
+    "${PROJECT_SOURCE_DIR}/src/Inventario/*.cpp"
+    "${PROJECT_SOURCE_DIR}/src/Items/*.cpp"
+    "${PROJECT_SOURCE_DIR}/src/mapa/*.cpp"
+    "${PROJECT_SOURCE_DIR}/src/Player/*.cpp"
 )
+
+add_library(${LIBNAME} SHARED ${HFMKG_SOURCES})
+
+if(WIN32)
+    set(HFMKG_LIBRARY_PREFIX "")
+else()
+    set(HFMKG_LIBRARY_PREFIX "lib")
+endif()
 
 # Fetch a list of the xml files to use for documentation and add to our target
 file(GLOB_RECURSE DOC_XML LIST_DIRECTORIES NO CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/doc_classes/*.xml")
 
 # conditionally add doc data to compile output
-if(DOC_XML)
-    if(GODOTCPP_TARGET MATCHES "editor|template_debug")
-        target_doc_sources(${LIBNAME} "${DOC_XML}")
-    endif()
+if(DOC_XML AND GODOTCPP_TARGET MATCHES "editor|template_debug")
+    target_doc_sources(${LIBNAME} "${DOC_XML}")
 endif()
 
+target_include_directories(${LIBNAME} PRIVATE
+    "${PROJECT_SOURCE_DIR}/src"
+    "${PROJECT_SOURCE_DIR}/src/Enemies"
+    "${PROJECT_SOURCE_DIR}/src/Game"
+    "${PROJECT_SOURCE_DIR}/src/Inventario"
+    "${PROJECT_SOURCE_DIR}/src/Items"
+    "${PROJECT_SOURCE_DIR}/src/mapa"
+    "${PROJECT_SOURCE_DIR}/src/Player"
+    "${PROJECT_SOURCE_DIR}/thirdparty/DeSiGNAR-4.0.0/include"
+)
 target_link_libraries(${LIBNAME} PRIVATE godot-cpp)
-
-# Require at least C++17 for this target
-set_property(TARGET ${LIBNAME} PROPERTY CXX_STANDARD 17)
 
 set_target_properties(${LIBNAME}
     PROPERTIES
-    # The generator expression here prevents msvc from adding a Debug or Release subdir.
     RUNTIME_OUTPUT_DIRECTORY "$<1:${PROJECT_SOURCE_DIR}/bin/${GODOTCPP_PLATFORM}>"
-
-    PREFIX ""
+    LIBRARY_OUTPUT_DIRECTORY "$<1:${PROJECT_SOURCE_DIR}/bin/${GODOTCPP_PLATFORM}>"
+    PREFIX "${HFMKG_LIBRARY_PREFIX}"
     OUTPUT_NAME "${LIBNAME}${GODOTCPP_SUFFIX}"
+    CXX_STANDARD 17
+    CXX_STANDARD_REQUIRED ON
+    CXX_EXTENSIONS OFF
 )
 
 set(GODOT_PROJECT_BINARY_DIR "${PROJECT_SOURCE_DIR}/${GODOT_PROJECT_DIR}/bin/${GODOTCPP_PLATFORM}")
 
 add_custom_command(TARGET ${LIBNAME} POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy "$<TARGET_FILE:${LIBNAME}>" "${GODOT_PROJECT_BINARY_DIR}/$<TARGET_FILE_NAME:${LIBNAME}>"
+    COMMAND ${CMAKE_COMMAND} -E make_directory "${GODOT_PROJECT_BINARY_DIR}"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "$<TARGET_FILE:${LIBNAME}>"
+        "${GODOT_PROJECT_BINARY_DIR}/$<TARGET_FILE_NAME:${LIBNAME}>"
 )

@@ -1,0 +1,182 @@
+[gd_scene format=3 uid="uid://b2ulikripjdi"]
+
+[ext_resource type="Texture2D" uid="uid://tjpwcy6114bb" path="res://Assets/Sprites [Enemies]/Bomb/Idle_1/Idle_1_R_1.png" id="1_idle_1"]
+[ext_resource type="Texture2D" uid="uid://d2jnch17pagkb" path="res://Assets/Sprites [Enemies]/Bomb/Idle_1/Idle_1_R_2.png" id="2_idle_2"]
+[ext_resource type="Texture2D" uid="uid://dg8rvf28ptvcr" path="res://Assets/Sprites [Enemies]/Bomb/Idle_1/Idle_1_R_3.png" id="3_idle_3"]
+[ext_resource type="Texture2D" uid="uid://bw1iiutxpins" path="res://Assets/Sprites [Enemies]/Bomb/Idle_1/Idle_1_R_4.png" id="4_idle_4"]
+[ext_resource type="Texture2D" uid="uid://10d0mt6c07h4" path="res://Assets/Sprites [Enemies]/Bomb/Explode/Explode_R_1.png" id="9_explode_1"]
+[ext_resource type="Texture2D" uid="uid://caqcxh38honf2" path="res://Assets/Sprites [Enemies]/Bomb/Explode/Explode_R_2.png" id="10_explode_2"]
+[ext_resource type="Texture2D" uid="uid://c0l0nmmmda67a" path="res://Assets/Sprites [Enemies]/Bomb/Explode/Explode_R_3.png" id="11_explode_3"]
+[ext_resource type="Texture2D" uid="uid://c3km57my120c4" path="res://Assets/Sprites [Enemies]/Bomb/Explode/Explode_R_4.png" id="12_explode_4"]
+[ext_resource type="Texture2D" uid="uid://b1df7hqybc0sd" path="res://Assets/Sprites [Enemies]/Bomb/Explode/Explode_R_5.png" id="13_explode_5"]
+[ext_resource type="Texture2D" uid="uid://c5bikfycfi8mt" path="res://Assets/Sprites [Enemies]/Bomb/Explode/Explode_R_6.png" id="14_explode_6"]
+[ext_resource type="Texture2D" uid="uid://bor8h5vya6n2f" path="res://Assets/Sprites [Enemies]/Bomb/Explode/Explode_R_7.png" id="15_explode_7"]
+[ext_resource type="Texture2D" uid="uid://b05a2omahs34y" path="res://Assets/Sprites [Enemies]/Bomb/Explode/Explode_R_8.png" id="16_explode_8"]
+[ext_resource type="Texture2D" uid="uid://b6qx4upk11dni" path="res://Assets/Sprites [Enemies]/Bomb/Explode/Explode_R_9.png" id="17_explode_9"]
+[ext_resource type="Texture2D" uid="uid://c1dw0mvt301do" path="res://Assets/Sprites [Enemies]/Bomb/Walk_2/Walk_2_R_1.png" id="17_sgyle"]
+[ext_resource type="Texture2D" uid="uid://d0cjjny5ec5il" path="res://Assets/Sprites [Enemies]/Bomb/Explode/Explode_R_10.png" id="18_explode_10"]
+[ext_resource type="Texture2D" uid="uid://pwasl66sieff" path="res://Assets/Sprites [Enemies]/Bomb/Walk_2/Walk_2_R_2.png" id="18_u3361"]
+[ext_resource type="Texture2D" uid="uid://bviohn5k7jgan" path="res://Assets/Sprites [Enemies]/Bomb/Explode/Explode_R_11.png" id="19_explode_11"]
+[ext_resource type="Texture2D" uid="uid://k78yvswg3in3" path="res://Assets/Sprites [Enemies]/Bomb/Walk_2/Walk_2_R_3.png" id="19_xjjm2"]
+[ext_resource type="Texture2D" uid="uid://dv3gittuupsrc" path="res://Assets/Sprites [Enemies]/Bomb/Explode/Explode_R_12.png" id="20_explode_12"]
+[ext_resource type="Texture2D" uid="uid://bs7oa0sw6hfws" path="res://Assets/Sprites [Enemies]/Bomb/Walk_2/Walk_2_R_4.png" id="20_w42am"]
+[ext_resource type="AudioStream" uid="uid://bdsooqwpqclbt" path="res://Assets/sfx/446625__idkmrgarcia__explosion.wav" id="21_6escs"]
+[ext_resource type="AudioStream" uid="uid://bpw74gmwobrsj" path="res://Assets/sfx/478277__joao_janz__8-bit-explosion-1_6.wav" id="22_explosion"]
+[ext_resource type="AudioStream" uid="uid://dux6u722gdyn" path="res://Assets/sfx/packsmithy-enemy-death-free.wav" id="23_pkisk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_86qu7"]
+size = Vector2(19, 17)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vision"]
+radius = 93.74433
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_attack"]
+radius = 33.06055
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_explosion"]
+radius = 33.24154
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bomb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_explode_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_explode_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_explode_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_explode_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_explode_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_explode_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_explode_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_explode_8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_explode_9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_explode_10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_explode_11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_explode_12")
+}],
+"loop": 0,
+"name": &"explode",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_idle_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_idle_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_idle_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_idle_4")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_sgyle")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_u3361")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_xjjm2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_w42am")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 10.0
+}]
+
+[node name="BombEnemy" type="BombEnemy" unique_id=351482613 groups=["enemy"]]
+collision_layer = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2098061310]
+position = Vector2(0.5, 10.5)
+shape = SubResource("RectangleShape2D_86qu7")
+debug_color = Color(0.85560495, 0.26124242, 0.6541772, 0.41960785)
+
+[node name="VisionArea" type="Area2D" parent="." unique_id=1187394213]
+position = Vector2(0, -8)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VisionArea" unique_id=1616786749]
+position = Vector2(0, 18)
+shape = SubResource("CircleShape2D_vision")
+
+[node name="AttackRange" type="Area2D" parent="." unique_id=774243275]
+position = Vector2(0, -8)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackRange" unique_id=491556334]
+position = Vector2(0, 19)
+shape = SubResource("CircleShape2D_attack")
+debug_color = Color(0.8804364, 0.00036540866, 0.8233715, 0.41960785)
+
+[node name="ExplosionArea" type="Area2D" parent="." unique_id=155433699]
+position = Vector2(0, -8)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExplosionArea" unique_id=1877595853]
+position = Vector2(0, 19)
+shape = SubResource("CircleShape2D_explosion")
+disabled = true
+debug_color = Color(0.27869576, 0.6318729, 0, 0.41960785)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1575007655]
+position = Vector2(1, 7.0000005)
+scale = Vector2(1.0924479, 0.9648437)
+sprite_frames = SubResource("SpriteFrames_bomb")
+animation = &"explode"
+autoplay = "idle"
+
+[node name="Fire sfx" type="AudioStreamPlayer2D" parent="." unique_id=220513900]
+stream = ExtResource("21_6escs")
+volume_db = 24.0
+pitch_scale = 1.18
+max_distance = 122.0
+attenuation = 3.1383357
+max_polyphony = 3
+panning_strength = 1.87
+bus = &"SFX"
+
+[node name="Explosion sfx" type="AudioStreamPlayer2D" parent="." unique_id=39591736]
+stream = ExtResource("22_explosion")
+volume_db = 24.0
+bus = &"SFX"
+
+[node name="Dead sfx" type="AudioStreamPlayer2D" parent="." unique_id=935249590]
+stream = ExtResource("23_pkisk")
+volume_db = 14.081
+pitch_scale = 0.77
+max_distance = 115.0
+attenuation = 3.1383357
+max_polyphony = 3
+panning_strength = 0.88
+bus = &"SFX"

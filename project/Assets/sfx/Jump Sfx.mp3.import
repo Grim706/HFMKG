@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://djwjveela1tq8"
+path="res://.godot/imported/Jump Sfx.mp3-0993511076c3374c9b791de4c6c6a2f7.mp3str"
+
+[deps]
+
+source_file="res://Assets/sfx/Jump Sfx.mp3"
+dest_files=["res://.godot/imported/Jump Sfx.mp3-0993511076c3374c9b791de4c6c6a2f7.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -46,6 +46,69 @@ scons compiledb=yes
 scons compiledb=yes compile_commands.json
 ```
 
+## Build with CMake
+
+The root `CMakeLists.txt` builds the HFMKG GDExtension and copies the resulting library to `project/bin/<platform>`.
+In VS Code, select a CMake kit matching your compiler (for example, MinGW for the existing Windows toolchain), configure the project, and build the `hfmkg` target.
+
+The build targets Godot API 4.3 by default and keeps exception handling enabled to match the existing SCons configuration. These can be changed through the `GODOTCPP_API_VERSION` and `GODOTCPP_DISABLE_EXCEPTIONS` CMake cache options.
+
+## Build with make
+
+From the repository root, the `Makefile` provides the same CMake build through GNU Make on Windows, Linux, and macOS:
+
+```shell
+make
+```
+
+Requirements:
+
+- CMake 3.17 or newer
+- Python 3.4 or newer
+- Git
+- A C++17 compiler
+- GNU Make
+
+On Windows, use a terminal with MinGW-w64 and GNU Make available on `PATH`. On Linux and macOS, Make, CMake, Python, Git, and the system C++ compiler must be available on `PATH`.
+
+Available targets:
+
+```shell
+make              # configure and build the debug extension
+make debug        # explicitly build template_debug
+make release      # build template_release
+make clean        # remove build outputs
+make rebuild      # rebuild from an empty build directory
+make help         # show common build variables
+```
+
+The build directory, CMake executable, and API version can be overridden, for example:
+
+```shell
+make BUILD_DIR=build-release BUILD_TYPE=Release GODOTCPP_TARGET=template_release
+```
+
+### Compiler support
+
+The Makefile is a portable CMake wrapper; CMake selects the compiler-specific build flags. It does not compile source files directly.
+
+| Environment | Typical setup |
+| --- | --- |
+| MinGW-w64/MSYS2 | Add `g++`, `cmake`, and `mingw32-make` or `make` to `PATH`. The Makefile detects MinGW automatically. |
+| LLVM/Clang | Run `make COMPILER=clang CMAKE_CXX_COMPILER=clang++` on Linux/macOS or `make COMPILER=clang CMAKE_CXX_COMPILER=clang++` in a Windows shell. |
+| MSVC | Open an x64 Native Tools or Visual Studio Developer Command Prompt, so `cl.exe` is available, then run `make`. |
+| Ninja | Install Ninja and it will be used automatically when available. |
+
+The compiler and CMake generator can always be selected explicitly:
+
+```shell
+make COMPILER=mingw CMAKE_GENERATOR="Ninja"
+make COMPILER=clang CMAKE_CXX_COMPILER=clang++ CMAKE_GENERATOR="Ninja"
+make COMPILER=msvc CMAKE_GENERATOR="Visual Studio 17 2022" CMAKE_GENERATOR_PLATFORM=x64
+```
+
+For MSVC, the current environment must include Visual Studio build tools and its `cl.exe`, `link.exe`, and Windows SDK variables. This is normally guaranteed by an x64 Native Tools/Developer Command Prompt.
+
 ## Usage - Actions
 
 This repository comes with continuous integration (CI) through a GitHub action that tests building the GDExtension.

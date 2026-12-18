@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/moneda y consumibles/potions.png" id="1_potions"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("1_potions")
+region = Rect2(208, 1, 16, 15)
+
+[sub_resource type="ItemData" id="ItemData_invincibility"]
+item_id = "invincibility_potion"
+display_name = "Invincibility Potion"
+icon = SubResource("AtlasTexture_icon")
+item_type = 3
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pickup"]
+size = Vector2(11, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sprite"]
+atlas = ExtResource("1_potions")
+region = Rect2(209, 1, 14, 15)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(11, 12)
+
+[node name="InvincibilityPotion" type="ItemPickup"]
+item_data = SubResource("ItemData_invincibility")
+collision_layer = 4
+lock_rotation = true
+linear_damp = 0.935
+
+[node name="PickupArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupArea"]
+shape = SubResource("RectangleShape2D_pickup")
+
+[node name="sprite2d" type="Sprite2D" parent="."]
+scale = Vector2(1.0637558, 0.94189465)
+texture = SubResource("AtlasTexture_sprite")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")

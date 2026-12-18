@@ -2,8 +2,6 @@
 #include <godot_cpp/classes/engine.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
 #include <godot_cpp/classes/scene_tree.hpp>
-#include <godot_cpp/classes/resource_loader.hpp>
-#include "Cofre.h"
 
 
 using namespace godot;
@@ -22,7 +20,7 @@ void SetDePrueba :: _ready()
         return;
     }
      contenedor_mapa = get_node<Node2D>(NodePath("ContenedorMapa"));
-    player = get_node<Player>(NodePath("Player"));
+    player = get_node<Ninja>(NodePath("Player"));
 
     if (player != nullptr) {
         Node2D *spawn = Object::cast_to<Node2D>(contenedor_mapa->find_child("SpawnPoint", true, false));
@@ -36,23 +34,8 @@ void SetDePrueba :: _ready()
         }
         player->set_velocity(Vector2(0, 0));
 
-        // 4. Recalcular los límites de la cámara para este nuevo mapa
-        player->AjustarCamara();
     }
-
-        // Opción A: teniendo el puntero directo a Cofre y un Ref<PackedScene>
-    Cofre *cofre = Object::cast_to<Cofre>(find_child("Cofre", true, false));
-    Cofre *cofre2 = Object::cast_to<Cofre>(find_child("Cofre2", true, false));
-    Cofre *cofre3 = Object::cast_to<Cofre>(find_child("Cofre3", true, false));
-    Ref<PackedScene> coin_scene = ResourceLoader::get_singleton()->load("res://Scenes/coin.tscn");
-    Ref<PackedScene> Potion_Speed = ResourceLoader::get_singleton()->load("res://Scenes/speed_potion.tscn");
-    Ref<PackedScene> Potion_health = ResourceLoader::get_singleton()->load("res://Scenes/HealthPotion.tscn");
-
-    if (cofre != nullptr && coin_scene.is_valid()) {
-        cofre->set_item_scene(coin_scene);
-        cofre2->set_item_scene(Potion_Speed);
-        cofre3->set_item_scene(Potion_health);
-    }
+    player->adjust_camera();
 
 }
 void SetDePrueba::add_score(int amount) {

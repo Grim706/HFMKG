@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://cfllad0cf3ffi" path="res://Assets/miscellaneous/KunaiNinja.png" id="1_kunai"]
+
+[sub_resource type="AtlasTexture" id="KunaiIcon"]
+atlas = ExtResource("1_kunai")
+region = Rect2(0, 0, 16, 8)
+
+[sub_resource type="ItemData" id="KunaiAmmoData"]
+item_id = "kunai_ammo"
+display_name = "Kunai Ammo"
+icon = SubResource("KunaiIcon")
+item_type = 5
+
+[sub_resource type="RectangleShape2D" id="PickupShape"]
+size = Vector2(18, 12)
+
+[node name="KunaiAmmo" type="ItemPickup"]
+item_data = SubResource("KunaiAmmoData")
+value = 3
+collision_layer = 4
+lock_rotation = true
+linear_damp = 0.935
+
+[node name="PickupArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupArea"]
+shape = SubResource("PickupShape")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+texture = SubResource("KunaiIcon")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("PickupShape")

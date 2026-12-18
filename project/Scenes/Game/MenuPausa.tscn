@@ -1,0 +1,300 @@
+[gd_scene format=3 uid="uid://bhil8w5wdgk6x"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p8yua"]
+bg_color = Color(0, 0, 0, 0.54901963)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mcse3"]
+bg_color = Color(0, 0.017856788, 0.00021345085, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3bvql"]
+bg_color = Color(0.000113828006, 0.00011382805, 0.00011382793, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_klopj"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_scblh"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ej88q"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="Control" type="MenuPausa" unique_id=591096123]
+process_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Panel" type="Panel" parent="." unique_id=2077279546]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_p8yua")
+
+[node name="mainmenu" type="PanelContainer" parent="." unique_id=1065831712]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -188.0
+offset_right = 256.0
+offset_bottom = 187.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="mainmenu" unique_id=1598242837]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="ResumeButton" type="Button" parent="mainmenu/VBoxContainer" unique_id=702506848]
+custom_minimum_size = Vector2(400, 65)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_mcse3")
+text = "CONTINUAR"
+
+[node name="OptionButton" type="Button" parent="mainmenu/VBoxContainer" unique_id=673969457]
+custom_minimum_size = Vector2(400, 65)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_3bvql")
+text = "OPCIONES"
+
+[node name="MainMenuButton" type="Button" parent="mainmenu/VBoxContainer" unique_id=985045921]
+custom_minimum_size = Vector2(400, 65)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_klopj")
+text = "MENU PRINCIPAL"
+
+[node name="ExitButton" type="Button" parent="mainmenu/VBoxContainer" unique_id=1158586571]
+custom_minimum_size = Vector2(400, 65)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_klopj")
+text = "SALIR"
+
+[node name="video" type="VBoxContainer" parent="." unique_id=1396348902]
+visible = false
+custom_minimum_size = Vector2(400, 400)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -219.5
+offset_top = -222.0
+offset_right = 277.5
+offset_bottom = 178.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 50
+
+[node name="Label" type="Label" parent="video" unique_id=831648213]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 40
+text = "VIDEO"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="video" unique_id=864369065]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="resolucion" type="Label" parent="video/HBoxContainer" unique_id=1493002043]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 40
+text = "RESOLUCIÓN"
+
+[node name="resolution" type="OptionButton" parent="video/HBoxContainer" unique_id=240625700]
+layout_mode = 2
+size_flags_horizontal = 8
+selected = 1
+item_count = 3
+popup/item_0/text = "1920x1080"
+popup/item_0/id = 0
+popup/item_1/text = "1600x900"
+popup/item_1/id = 1
+popup/item_2/text = "1280x720"
+popup/item_2/id = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="video" unique_id=869296722]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="Fullscreen" type="Label" parent="video/HBoxContainer2" unique_id=1486109421]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 40
+text = "PANTALLA COMPLETA"
+
+[node name="fullscreen" type="Button" parent="video/HBoxContainer2" unique_id=202599155]
+custom_minimum_size = Vector2(180, 64)
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_font_sizes/font_size = 32
+text = "DESACTIVADO"
+
+[node name="audio" type="VBoxContainer" parent="." unique_id=1163669302]
+custom_minimum_size = Vector2(400, 400)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -169.5
+offset_top = -208.0
+offset_right = 230.5
+offset_bottom = 192.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 50
+
+[node name="Label" type="Label" parent="audio" unique_id=1893717173]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 40
+text = "AUDIO"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="audio" unique_id=1424982551]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="audio/HBoxContainer" unique_id=1806579164]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "MASTER"
+
+[node name="master" type="HSlider" parent="audio/HBoxContainer" unique_id=1464056]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 1
+offset_transform_enabled = true
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="audio" unique_id=1480827786]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="audio/HBoxContainer2" unique_id=1896662522]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "MUSIC"
+
+[node name="music" type="HSlider" parent="audio/HBoxContainer2" unique_id=913020531]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 1
+offset_transform_enabled = true
+max_value = 1.0
+step = 0.01
+value = 0.12
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="audio" unique_id=1366270778]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="audio/HBoxContainer3" unique_id=629739524]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "SFX"
+
+[node name="sfx" type="HSlider" parent="audio/HBoxContainer3" unique_id=1901060975]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 1
+offset_transform_enabled = true
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="back" type="Button" parent="." unique_id=1308974059]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -100.0
+offset_right = 120.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 40
+text = "ATRAS"
+
+[node name="options" type="VBoxContainer" parent="." unique_id=868653889]
+visible = false
+custom_minimum_size = Vector2(400, 400)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -20.0
+offset_right = 200.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="options" unique_id=252366068]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="videobutton" type="Button" parent="options/Control" unique_id=824127278]
+custom_minimum_size = Vector2(400, 65)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -15.5
+offset_bottom = 64.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_scblh")
+text = "VIDEO"
+
+[node name="Control2" type="Control" parent="options" unique_id=1034101447]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="audiobutton" type="Button" parent="options/Control2" unique_id=155000838]
+custom_minimum_size = Vector2(400, 65)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -15.5
+offset_bottom = 64.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_ej88q")
+text = "AUDIO"

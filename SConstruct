@@ -37,8 +37,8 @@ Run the following command to download godot-cpp:
 
 env = SConscript("godot-cpp/SConstruct", {"api_version": 4.3, "env": env, "customs": customs})
 
-env.Append(CPPPATH=["src/", "thirdparty/DeSiGNAR-4.0.0/include"])
-sources = Glob("src/*.cpp")
+env.Append(CPPPATH=["src/", "src/Enemies/", "src/Game","src/Inventario","src/Items","src/mapa","src/Player","thirdparty/DeSiGNAR-4.0.0/include"])
+sources = Glob("src/*.cpp") + Glob("src/Enemies/*.cpp") + Glob("src/Game/*.cpp") + Glob("src/Inventario/*.cpp") + Glob("src/mapa/*.cpp") + Glob("src/Items/*.cpp") + Glob("src/Player/*.cpp")
 
 if env["target"] in ["editor", "template_debug"]:
     try:

@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://cwbhp2f5q3pcd"]
+
+[ext_resource type="Texture2D" uid="uid://biwjsnexgawao" path="res://Assets/cards/DAMAGE_CARD.png" id="1_uosef"]
+[ext_resource type="Texture2D" uid="uid://bpxsm2ocfedv8" path="res://Assets/cards/HEALTH_CARD.png" id="2_q2i7g"]
+[ext_resource type="Texture2D" uid="uid://bvw3lsjrabd0a" path="res://Assets/cards/BOSS_CARD.png" id="3_qxf0l"]
+[ext_resource type="Texture2D" uid="uid://dyfpys2hj54ps" path="res://Assets/cards/HALF_HEALTH_CARD.png" id="4_halfhealth"]
+[ext_resource type="Texture2D" uid="uid://dcet70ae8x8gi" path="res://Assets/cards/BOMB_CARD.png" id="5_bomb"]
+[ext_resource type="AudioStream" path="res://Assets/sfx/482663__joao_janz__roulette-wheel-spin-loop-1_1.wav" id="6_roulette"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lqt6i"]
+atlas = ExtResource("1_uosef")
+region = Rect2(155, 109, 177, 263)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oh1bx"]
+atlas = SubResource("AtlasTexture_lqt6i")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p8yua"]
+atlas = ExtResource("2_q2i7g")
+region = Rect2(0, 0, 177, 263)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oaov6"]
+atlas = SubResource("AtlasTexture_p8yua")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thxmp"]
+atlas = ExtResource("3_qxf0l")
+region = Rect2(176, 135, 177, 263)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l3puq"]
+atlas = SubResource("AtlasTexture_thxmp")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_half_health"]
+atlas = ExtResource("4_halfhealth")
+region = Rect2(155, 109, 177, 263)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_half_health_card"]
+atlas = SubResource("AtlasTexture_half_health")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bomb_level"]
+atlas = ExtResource("5_bomb")
+region = Rect2(0, 0, 177, 263)
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1720812877]
+
+[node name="Control" type="Control" parent="." unique_id=1759964759]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=187898628]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.007843138, 0.007843138, 0.007843138, 0.003921569)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=1455652271]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -470.0
+offset_top = -131.5
+offset_right = 470.0
+offset_bottom = 131.5
+pivot_offset = Vector2(470.0, 131.5)
+scale = Vector2(1.1, 1.1)
+
+[node name="MORE_DAMAGE" type="TextureRect" parent="Control/HBoxContainer" unique_id=1527109660]
+layout_mode = 2
+texture = SubResource("AtlasTexture_oh1bx")
+
+[node name="TextureRect" type="TextureRect" parent="Control/HBoxContainer" unique_id=899656435]
+custom_minimum_size = Vector2(-0.045, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_oaov6")
+stretch_mode = 5
+
+[node name="BOSS FIHT" type="TextureRect" parent="Control/HBoxContainer" unique_id=1787383666]
+layout_mode = 2
+texture = SubResource("AtlasTexture_l3puq")
+
+[node name="HALF HEALTH" type="TextureRect" parent="Control/HBoxContainer"]
+layout_mode = 2
+texture = SubResource("AtlasTexture_half_health_card")
+
+[node name="BOMB LEVEL" type="TextureRect" parent="Control/HBoxContainer"]
+layout_mode = 2
+texture = SubResource("AtlasTexture_bomb_level")
+
+[node name="SelectionSfx" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+stream = ExtResource("6_roulette")
+bus = &"SFX"

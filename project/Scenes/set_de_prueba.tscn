@@ -1,26 +1,52 @@
 [gd_scene format=3 uid="uid://5fdash2m6y4c"]
 
-[ext_resource type="PackedScene" uid="uid://dadw8roegckx1" path="res://Scenes/mapas/mapa.tscn" id="1_ocpi0"]
-[ext_resource type="PackedScene" uid="uid://ck0pwi8kepej2" path="res://Scenes/player.tscn" id="2_k4grl"]
-[ext_resource type="PackedScene" uid="uid://bhil8w5wdgk6x" path="res://Scenes/MenuPausa.tscn" id="3_k4grl"]
-[ext_resource type="PackedScene" uid="uid://cfutj8iq8lqip" path="res://Scenes/cofre.tscn" id="4_ocpi0"]
+[ext_resource type="PackedScene" uid="uid://b57o3foxugmth" path="res://Scenes/mapas/mapa_9.tscn" id="1_oipff"]
+[ext_resource type="PackedScene" uid="uid://co5cl0j8qvusb" path="res://Scenes/Player/ninja.tscn" id="2_55m7i"]
+[ext_resource type="PackedScene" uid="uid://bhil8w5wdgk6x" path="res://Scenes/Game/MenuPausa.tscn" id="3_k4grl"]
+[ext_resource type="PackedScene" uid="uid://cfutj8iq8lqip" path="res://Scenes/Objects/cofre.tscn" id="4_ocpi0"]
+[ext_resource type="PackedScene" uid="uid://cwbhp2f5q3pcd" path="res://Scenes/Game/Cards.tscn" id="5_55m7i"]
+[ext_resource type="PackedScene" uid="uid://cq2x2x1nb1e6e" path="res://Scenes/Enemies/undead.tscn" id="6_f6up2"]
+[ext_resource type="PackedScene" uid="uid://dng1hngo8vas7" path="res://Scenes/Enemies/boss_base.tscn" id="7_u0ppe"]
+[ext_resource type="PackedScene" uid="uid://bkji2aw2vugxh" path="res://Scenes/Enemies/bandido.tscn" id="8_6itdi"]
+[ext_resource type="PackedScene" uid="uid://b2ulikripjdi" path="res://Scenes/Enemies/bomb_enemy.tscn" id="9_oipff"]
 
 [node name="SetDePrueba" type="SetDePrueba" unique_id=1818110880]
 
-[node name="ContenedorMapa" parent="." unique_id=946620708 instance=ExtResource("1_ocpi0")]
+[node name="ContenedorMapa" parent="." unique_id=1531263192 instance=ExtResource("1_oipff")]
 
-[node name="Player" parent="." unique_id=1520291925 instance=ExtResource("2_k4grl")]
-position = Vector2(254, -85)
+[node name="Player" parent="." unique_id=589753386 instance=ExtResource("2_55m7i")]
+position = Vector2(-7, -46)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1992922370]
 layer = 3
+visible = false
 
 [node name="Control" parent="CanvasLayer" unique_id=195754610 instance=ExtResource("3_k4grl")]
 size_flags_horizontal = 6
 size_flags_vertical = 6
 
 [node name="Cofre3" parent="." unique_id=1710621336 instance=ExtResource("4_ocpi0")]
+visible = false
 position = Vector2(-9, 7)
 
 [node name="Cofre2" parent="." unique_id=1639808296 instance=ExtResource("4_ocpi0")]
+visible = false
 position = Vector2(-31, -13)
+
+[node name="Cards" parent="." unique_id=1720812877 instance=ExtResource("5_55m7i")]
+visible = false
+
+[node name="Undead" parent="." unique_id=771698890 instance=ExtResource("6_f6up2")]
+position = Vector2(989, 291)
+
+[node name="Undead" parent="Undead" unique_id=794925221 instance=ExtResource("6_f6up2")]
+position = Vector2(-37, 113)
+
+[node name="BossBase" parent="." unique_id=478646507 instance=ExtResource("7_u0ppe")]
+position = Vector2(952, 513)
+
+[node name="worm" parent="." unique_id=1736773085 instance=ExtResource("8_6itdi")]
+position = Vector2(760, 507)
+
+[node name="BombEnemy" parent="." unique_id=351482613 instance=ExtResource("9_oipff")]
+position = Vector2(769, 395)
