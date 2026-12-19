@@ -1,0 +1,39 @@
+name: Build & Test macOS (HFMKG)
+
+on:
+  workflow_dispatch: # Te permite ejecutarlo manualmente con un botón
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - name: Clonar repositorio y submódulos
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar SCons
+        run: python -m pip install --upgrade pip scons
+
+      - name: Compilar HFMKG (macOS template_debug)
+        run: scons platform=macos target=template_debug arch=arm64 -j$(sysctl -n hw.ncpu)
+
+      - name: Verificar binario generado
+        run: |
+          echo "=== Contenido de bin/macos ==="
+          ls -la bin/macos/ || true
+          echo "=== Contenido de project/bin/macos ==="
+          ls -la project/bin/macos/ || true
+
+      - name: Subir binario (.dylib) como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: hfmkg-macos-dylib
+          path: |
+            bin/macos/*.dylib
+            project/bin/macos/*.dylib
